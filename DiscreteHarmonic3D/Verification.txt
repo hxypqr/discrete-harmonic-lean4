@@ -1,0 +1,297 @@
+Lean 4.32.1
+mathlib 520045ab14e26149ee970e2e617ca04b09bde5d6
+Cached dependency override used during local verification.
+Explicit theorem hypotheses are visible in the statements below.
+
+Build completed successfully (8686 jobs).
+Generated recursion helper Sparse3D.isolate._unsafe_rec
+Generated recursion helper Sparse3D.Zeros.applyRoots._unsafe_rec
+Generated recursion helper Sparse3D.Lines.vertical._unsafe_rec
+Generated recursion helper Sparse3D.Lines.horizontal._unsafe_rec
+Replaying 929 logical declarations from 31 modules, excluding 4 generated helpers.
+Kernel replay into mathlib succeeded, including Sparse3D.slab_lift.
+
+def Sparse3D.LocalInverse : Prop :=
+∀ (A : ℕ),
+  ∃ K N₀,
+    ∀ (N : ℕ),
+      N₀ ≤ N →
+        ∀ (u : Sparse3D.Field),
+          Sparse3D.HarmonicIn (30 * ↑N - 1) u →
+            (Sparse3D.suppIn u (30 * ↑N)).card ≤ A * N ^ 2 → ∃ P, P.card ≤ K ∧ Sparse3D.FamilyCovers P (↑N) u
+def Sparse3D.GlobalCover : Finset Sparse3D.Plane → Sparse3D.Field → Prop :=
+fun P u => ∀ (p : Sparse3D.Lattice), u p ≠ 0 → ∃ l ∈ P, Sparse3D.On l p
+def Sparse3D.HarmonicAt : Sparse3D.Field → Sparse3D.Lattice → Prop :=
+fun u p => Sparse3D.adjacency u p = 6 * u p
+def Sparse3D.Sparse : Sparse3D.Field → Prop :=
+fun u => ∃ A, ∀ (m : ℕ), ∃ n, m ≤ n ∧ (Sparse3D.suppIn u ↑n).card ≤ A * n ^ 2
+def Sparse3D.Algebraic.Proper : Sparse3D.Field → Prop :=
+fun u => ∃ f, f ≠ 0 ∧ Sparse3D.Algebraic.Vanishes u f
+Sparse3D.slab_lift {S : Finset ℤ} {r : ℤ} {u : Sparse3D.Field} (hh : Sparse3D.HarmonicIn r u)
+  (hs : Sparse3D.StackIn r u S) :
+  Sparse3D.VanishIn (r - 2 * ↑S.card) (Sparse3D.F^[S.card] u) ∧
+    Sparse3D.VanishIn (r - 3 * ↑S.card) (Sparse3D.B^[S.card] u)
+'Sparse3D.slab_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Zeros.vanishes (roots : List ℝ) (hc : ∀ c ∈ roots, 0 < c) (f : ℤ → ℝ) (a b : ℤ)
+  (h : Sparse3D.Zeros.Alt roots.length a b f)
+  (hr : ∀ (t : ℤ), a ≤ t → t ≤ b - ↑roots.length → Sparse3D.Zeros.applyRoots roots f t = 0) (z : ℤ) :
+  a ≤ z → z ≤ b → f z = 0
+'Sparse3D.Zeros.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Zeros.zero_count (roots : List ℝ) (hc : ∀ c ∈ roots, 0 < c) {f : ℤ → ℝ} {a b : ℤ}
+  (hr : ∀ (t : ℤ), a ≤ t → t ≤ b - ↑roots.length → Sparse3D.Zeros.applyRoots roots f t = 0) {z : ℤ} (ha : a ≤ z)
+  (hb : z ≤ b) (hne : f z ≠ 0) (S : Finset ℤ) (hS : ∀ t ∈ S, a ≤ t ∧ t ≤ b ∧ f t = 0) : S.card < roots.length
+'Sparse3D.Zeros.zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Lines.column_zeros {k : ℕ} {u : Sparse3D.Field} {x y z₀ a b : ℤ} (ha : a ≤ z₀) (hb : z₀ ≤ b)
+  (hne : u (x, y, z₀) ≠ 0) (h : ∀ (z : ℤ), a + ↑k ≤ z → z ≤ b - ↑k → Sparse3D.B^[k] u (x, y, z) = 0) (S : Finset ℤ)
+  (hS : ∀ z ∈ S, a ≤ z ∧ z ≤ b ∧ u (x, y, z) = 0) : S.card < 2 * k
+'Sparse3D.Lines.column_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Lines.row_zeros {k : ℕ} {u : Sparse3D.Field} {j₀ z d a b : ℤ} (ha : a ≤ j₀) (hb : j₀ ≤ b)
+  (hne : u (j₀ + d, j₀, z) ≠ 0) (h : ∀ (j : ℤ), a ≤ j → j ≤ b - ↑k → Sparse3D.F^[k] u (j + d, j, z) = 0) (S : Finset ℤ)
+  (hS : ∀ j ∈ S, a ≤ j ∧ j ≤ b ∧ u (j + d, j, z) = 0) : S.card < k
+'Sparse3D.Lines.row_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.rectangle_missing {u : Sparse3D.Field} {d r j₀ z₀ : ℤ} {rH rV : ℕ} (hp : Sparse3D.InBox r (j₀ + d) j₀ z₀)
+  (hne : u (j₀ + d, j₀, z₀) ≠ 0) (hF : Sparse3D.VanishIn r (Sparse3D.F^[rH] u))
+  (hB : Sparse3D.VanishIn r (Sparse3D.B^[rV] u)) :
+  (Sparse3D.missing u d r).card ≤ (rH - 1 + (2 * rV - 1)) * (2 * r + 1).toNat
+'Sparse3D.rectangle_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.stack_missing {u : Sparse3D.Field} {S : Finset ℤ} {d r j₀ z₀ : ℤ}
+  (hp : Sparse3D.InBox (r - 3 * ↑S.card) (j₀ + d) j₀ z₀) (hne : u (j₀ + d, j₀, z₀) ≠ 0) (hh : Sparse3D.HarmonicIn r u)
+  (hs : Sparse3D.StackIn r u S) :
+  (Sparse3D.missing u d (r - 3 * ↑S.card)).card ≤ (3 * S.card - 2) * (2 * (r - 3 * ↑S.card) + 1).toNat
+'Sparse3D.stack_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.narrow_density {L b d : ℤ} {u : Sparse3D.Field} (hl : 256 ≤ L) (hh : Sparse3D.HarmonicIn L u)
+  (hs : Sparse3D.Narrow u L b) (ha : d ∈ Sparse3D.active u (L / 4)) :
+  L.toNat ^ 2 ≤ 4 * (Sparse3D.within u d (L / 2)).card
+'Sparse3D.narrow_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.narrow_offsets {L b : ℤ} {u : Sparse3D.Field} (hl : 256 ≤ L) (hh : Sparse3D.HarmonicIn L u)
+  (hs : Sparse3D.Narrow u L b) : (Sparse3D.active u (L / 4)).card * L.toNat ^ 2 ≤ 4 * (Sparse3D.suppIn u (L / 2)).card
+'Sparse3D.narrow_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Form.raise_order (l : Sparse3D.Form) {n : ℕ} {u : Sparse3D.Field} {r : ℤ}
+  (h : Sparse3D.VanishIn r (Sparse3D.laplacian^[n] u)) :
+  Sparse3D.VanishIn (r - 1) (Sparse3D.laplacian^[n + 1] (l.mul u))
+'Sparse3D.Form.raise_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.plane_tangent {r d : ℤ} {u : Sparse3D.Field} {k : ℕ} (hs : Sparse3D.StackIn r u {d})
+  (h : Sparse3D.VanishIn (r - ↑k) (Sparse3D.laplacian^[k] u)) : Sparse3D.VanishIn (r - 2 * ↑k) (Sparse3D.F^[k] u)
+'Sparse3D.plane_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.mixed_B (i j : ℕ) {u : Sparse3D.Field} {r : ℤ} (hp : Sparse3D.VanishIn r (Sparse3D.laplacian^[i + 1] u))
+  (hf : Sparse3D.VanishIn r (Sparse3D.F^[j + 1] u)) :
+  Sparse3D.VanishIn (r - 2 * ↑(i + j + 1)) (Sparse3D.B^[i + j + 1] u)
+'Sparse3D.mixed_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.isolate_recursions {ls : List Sparse3D.Form} {d r J : ℤ} {u : Sparse3D.Field} (hu : Sparse3D.HarmonicIn r u)
+  (hs : Sparse3D.covered ls d r u) (hJ : J + 6 * (↑ls.length + 1) ≤ r) :
+  Sparse3D.VanishIn J (Sparse3D.F^[ls.length + 1] (Sparse3D.isolate ls u)) ∧
+    Sparse3D.VanishIn J (Sparse3D.B^[ls.length + ls.length + 1] (Sparse3D.isolate ls u))
+'Sparse3D.isolate_recursions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.isolated_missing {ls : List Sparse3D.Form} {d r J j z : ℤ} {u : Sparse3D.Field} (hu : Sparse3D.HarmonicIn r u)
+  (hs : Sparse3D.covered ls d r u) (hJ : J + 6 * (↑ls.length + 1) ≤ r) (hq : Sparse3D.InBox J (j + d) j z)
+  (hn : u (j + d, j, z) ≠ 0) (hpriv : ∀ l ∈ ls, l.eval (j + d, j, z) ≠ 0) :
+  (Sparse3D.missing u d J).card ≤ (5 * ls.length + 1) * (2 * J + 1).toNat
+'Sparse3D.isolated_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.isolated_count {ls : List Sparse3D.Form} {d r J j z : ℤ} {u : Sparse3D.Field} (hu : Sparse3D.HarmonicIn r u)
+  (hs : Sparse3D.covered ls d r u) (hJ : J + 6 * (↑ls.length + 1) ≤ r) (hq : Sparse3D.InBox J (j + d) j z)
+  (hn : u (j + d, j, z) ≠ 0) (hpriv : ∀ l ∈ ls, l.eval (j + d, j, z) ≠ 0) :
+  (2 * J + 1 - |d|).toNat * (2 * J + 1).toNat ≤ (Sparse3D.within u d J).card + (5 * ls.length + 1) * (2 * J + 1).toNat
+'Sparse3D.isolated_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.section_card (l : Sparse3D.Plane) (r : ℤ) :
+  (Sparse3D.sectionIn l r).card = (2 * r + 1 - |l.2|).toNat * (2 * r + 1).toNat
+'Sparse3D.section_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.private_lower {P : Finset Sparse3D.Plane} {u : Sparse3D.Field} {J r : ℤ} {l : Sparse3D.Plane}
+  (hu : Sparse3D.HarmonicIn r u) (hs : Sparse3D.FamilyCovers P r u) (hl : l ∈ P) (hp : Sparse3D.privateAt P u J l)
+  (hJ : J + 6 * ↑P.card ≤ r) :
+  (Sparse3D.sectionIn l J).card ≤ (Sparse3D.privateSites P u J l).card + (5 * P.card - 4) * (2 * J + 1).toNat
+'Sparse3D.private_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.family_lower {P W : Finset Sparse3D.Plane} {u : Sparse3D.Field} {J r : ℤ} (hu : Sparse3D.HarmonicIn r u)
+  (hs : Sparse3D.FamilyCovers P r u) (hw : W ⊆ P) (hp : ∀ l ∈ W, Sparse3D.privateAt P u J l)
+  (hJ : J + 6 * ↑P.card ≤ r) :
+  ∑ l ∈ W, (Sparse3D.sectionIn l J).card ≤ (Sparse3D.suppIn u J).card + W.card * ((5 * P.card - 4) * (2 * J + 1).toNat)
+'Sparse3D.family_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.family_upper {P : Finset Sparse3D.Plane} {u : Sparse3D.Field} {r : ℤ} (hs : Sparse3D.FamilyCovers P r u) :
+  (Sparse3D.suppIn u r).card ≤ P.card * (2 * r + 1).toNat ^ 2
+'Sparse3D.family_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.normalized_single_plane_lower (N : ℕ) {u : Sparse3D.Field} (h : Sparse3D.normalized u)
+  (hs : Sparse3D.SupportedOnPlane u 0) : (2 * N + 1) * (2 * N) ≤ (Sparse3D.suppIn u ↑N).card
+'Sparse3D.normalized_single_plane_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.model_card (N : ℕ) (hN : 1 ≤ N) : (Sparse3D.suppIn Sparse3D.model ↑N).card = (2 * N + 1) * (2 * N)
+'Sparse3D.model_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.m3_upper (N : ℕ) (hN : 1 ≤ N) : Sparse3D.m3 N ≤ (2 * N + 1) * (2 * N)
+'Sparse3D.m3_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.m3_attained (N : ℕ) : ∃ u, Sparse3D.normalized u ∧ (Sparse3D.suppIn u ↑N).card = Sparse3D.m3 N
+'Sparse3D.m3_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.integral_density {P : Finset Sparse3D.Plane} {u : Sparse3D.Field} (hu : Sparse3D.Harmonic u)
+  (hc : Sparse3D.GlobalCover P u) (hi : Sparse3D.Irredundant P u) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    (Sparse3D.suppIn u ↑n).card ≤ P.card * (2 * n + 1) ^ 2 ∧
+      P.card * (2 * n + 1) ^ 2 ≤ (Sparse3D.suppIn u ↑n).card + Sparse3D.cost P * (2 * n + 1)
+'Sparse3D.integral_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.tendsto_density {P : Finset Sparse3D.Plane} {u : Sparse3D.Field} (hu : Sparse3D.Harmonic u)
+  (hc : Sparse3D.GlobalCover P u) (hi : Sparse3D.Irredundant P u) :
+  Filter.Tendsto (Sparse3D.density u) Filter.atTop (nhds ↑P.card)
+'Sparse3D.tendsto_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Algebraic.polynomial_bound {u : Sparse3D.Field} {f : Sparse3D.Algebraic.Poly 3} (hf : f ≠ 0)
+  (hv : Sparse3D.Algebraic.Vanishes u f) (N : ℕ) :
+  (Sparse3D.suppIn u ↑N).card ≤ MvPolynomial.totalDegree f * (2 * N + 1) ^ 2
+'Sparse3D.Algebraic.polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Algebraic.closure_eq {P : Finset Sparse3D.Plane} {u : Sparse3D.Field} (hu : Sparse3D.Harmonic u)
+  (hc : Sparse3D.GlobalCover P u) (hi : Sparse3D.Irredundant P u) :
+  Sparse3D.Algebraic.closure u = ⋃ l ∈ P, Sparse3D.Algebraic.carrier l
+'Sparse3D.Algebraic.closure_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Algebraic.unique_cover {P Q : Finset Sparse3D.Plane} {u : Sparse3D.Field} (hu : Sparse3D.Harmonic u)
+  (hc : Sparse3D.GlobalCover P u) (hi : Sparse3D.Irredundant P u) (hd : Sparse3D.GlobalCover Q u)
+  (hj : Sparse3D.Irredundant Q u) : P = Q
+'Sparse3D.Algebraic.unique_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.UniformCover.global {k : ℕ} {u : Sparse3D.Field} (h : Sparse3D.UniformCover k u) :
+  ∃ P, P.card ≤ k ∧ Sparse3D.GlobalCover P u
+'Sparse3D.UniformCover.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.proper_sparse {u : Sparse3D.Field} (h : Sparse3D.Algebraic.Proper u) : Sparse3D.Sparse u
+'Sparse3D.proper_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.finite_cover_classification {u : Sparse3D.Field} (hu : Sparse3D.Harmonic u)
+  (h : ∃ P, Sparse3D.GlobalCover P u) :
+  ∃! P,
+    Sparse3D.GlobalCover P u ∧
+      Sparse3D.Irredundant P u ∧
+        Sparse3D.Algebraic.closure u = ⋃ l ∈ P, Sparse3D.Algebraic.carrier l ∧
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            (Sparse3D.suppIn u ↑n).card ≤ P.card * (2 * n + 1) ^ 2 ∧
+              P.card * (2 * n + 1) ^ 2 ≤ (Sparse3D.suppIn u ↑n).card + Sparse3D.cost P * (2 * n + 1)
+'Sparse3D.finite_cover_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.stable_subfamily {u : Sparse3D.Field} {P : Finset Sparse3D.Plane} {r : ℤ} (hc : Sparse3D.FamilyCovers P r u) :
+  ∃ W ⊆ P,
+    ∃ J,
+      r - 6 * ↑P.card ^ 2 ≤ J ∧
+        J + 6 * ↑W.card ≤ r ∧ Sparse3D.FamilyCovers W (J + 6 * ↑W.card) u ∧ ∀ l ∈ W, Sparse3D.privateAt W u J l
+'Sparse3D.stable_subfamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.centered_lower {u : Sparse3D.Field} {P : Finset Sparse3D.Plane} {r : ℤ} {K : ℕ} (hu : Sparse3D.normalized u)
+  (hc : Sparse3D.FamilyCovers P r u) (hk : P.card ≤ K) (hr : 6 * ↑K ^ 2 ≤ r) :
+  (2 * r + 1).toNat ^ 2 ≤ (Sparse3D.suppIn u r).card + (24 * K ^ 2 + 5 * K) * (2 * r + 1).toNat
+'Sparse3D.centered_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Sharp.count_estimate {P W : Finset Sparse3D.Plane} {u : Sparse3D.Field} {J : ℤ} {R L : ℕ}
+  (hu : Sparse3D.HarmonicIn (J + 6 * ↑P.card) u) (hc : Sparse3D.FamilyCovers P (J + 6 * ↑P.card) u)
+  (hp : ∀ l ∈ P, Sparse3D.privateAt P u J l) (hw : W ⊆ P) (hoff : ∀ l ∈ W, |l.2| ≤ 2 * ↑R) (hJ : 30 * ↑R ≤ J + 61 * ↑L)
+  (hJ' : J ≤ 30 * ↑R) (hK : 5 * P.card ≤ L) (hr : 1 ≤ R) :
+  W.card * (3480 * R ^ 2) ≤ (Sparse3D.suppIn u (30 * ↑R)).card + W.card * (14500 * (R * L))
+'Sparse3D.Sharp.count_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.global_equivalence (localThm : Sparse3D.LocalInverse) {u : Sparse3D.Field} (hu : Sparse3D.Harmonic u) :
+  (Sparse3D.Sparse u ↔ ∃ P, Sparse3D.GlobalCover P u) ∧ ((∃ P, Sparse3D.GlobalCover P u) ↔ Sparse3D.Algebraic.Proper u)
+'Sparse3D.global_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.m3_limit (localThm : Sparse3D.LocalInverse) :
+  Filter.Tendsto (fun n => ↑(Sparse3D.m3 n) / (2 * ↑n + 1) ^ 2) Filter.atTop (nhds 1)
+'Sparse3D.m3_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.sharp_count (localThm : Sparse3D.LocalInverse) (A : ℝ) (_hA : 0 < A) :
+  ∃ C,
+    ∀ᶠ (R : ℕ) in Filter.atTop,
+      ∀ (u : Sparse3D.Field),
+        Sparse3D.HarmonicIn (30 * ↑R - 1) u →
+          ↑(Sparse3D.suppIn u (30 * ↑R)).card ≤ A * ↑R ^ 2 →
+            ∃ W, W.card ≤ ⌊A / 3480⌋₊ ∧ Sparse3D.FamilyCovers W (↑R) u ∧ (Sparse3D.Sharp.holes W u ↑R).card ≤ C * R
+'Sparse3D.sharp_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.optimal_slab_lift {r : ℤ} {u : Sparse3D.Field} {S : Finset ℤ} (hh : Sparse3D.HarmonicIn r u)
+  (hs : Sparse3D.StackIn r u S) :
+  Sparse3D.VanishIn (r - ↑S.card) (Sparse3D.B^[S.card] u) ∧ Sparse3D.VanishIn (r - 2 * ↑S.card) (Sparse3D.F^[S.card] u)
+'Sparse3D.optimal_slab_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.vertical_sharp {u : Sparse3D.Field} {S : Finset ℤ} {r : ℤ} (k : ℕ) (hk : S.card ≤ k)
+  (hh : Sparse3D.HarmonicIn r u) (hs : Sparse3D.StackIn r u S) : Sparse3D.VanishIn (r - ↑k) (Sparse3D.B^[k] u)
+'Sparse3D.vertical_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sparse3D.ShiftCount.CancellationInput : Prop :=
+∀ (A : ℕ),
+  ∃ M N₀,
+    0 < M ∧
+      ∀ (R : ℕ),
+        N₀ ≤ R →
+          ∀ (u : Sparse3D.Field),
+            Sparse3D.HarmonicIn (30 * ↑R - 1) u →
+              (Sparse3D.suppIn u (30 * ↑R)).card ≤ A * R ^ 2 → Sparse3D.ShiftCount.Cancels M R u
+def Sparse3D.ShiftCount.Cancels : ℕ → ℕ → Sparse3D.Field → Prop :=
+fun M R u =>
+  ∀ (a : Sparse3D.ShiftCount.Seed (Sparse3D.ShiftCount.scale M R)),
+    ∃ w, ∀ p ∈ Sparse3D.box ↑R, Sparse3D.ShiftCount.chain a w Finset.univ.toList u p = 0
+def Sparse3D.ShiftCount.chain : {M H : ℕ} →
+  Sparse3D.ShiftCount.Seed H →
+    (Sparse3D.Dir → Sparse3D.ShiftCount.Choice M → ℂ) → List Sparse3D.Dir → Sparse3D.Field → Sparse3D.Field :=
+fun {M H} a w L u => List.foldr (Sparse3D.ShiftCount.factor a w) u L
+def Sparse3D.ShiftCount.factor : {M H : ℕ} →
+  Sparse3D.ShiftCount.Seed H →
+    (Sparse3D.Dir → Sparse3D.ShiftCount.Choice M → ℂ) → Sparse3D.Dir → Sparse3D.Field → Sparse3D.Field :=
+fun {M H} a w e u p => u p + ∑ i, w e i * u (p + Sparse3D.ShiftCount.displacement a e i)
+def Sparse3D.ShiftCount.displacement : {M H : ℕ} →
+  Sparse3D.ShiftCount.Seed H → Sparse3D.Dir → Sparse3D.ShiftCount.Choice M → Sparse3D.Lattice :=
+fun {M H} a e i =>
+  have s := Sparse3D.ShiftCount.along i (a (e, false));
+  e.pull (s, s, Sparse3D.ShiftCount.high i (a (e, true)))
+def Sparse3D.ShiftCount.Forces : Sparse3D.Lattice → Finset Sparse3D.Lattice → ℕ → ℕ → Prop :=
+fun p Y B H => ∃ T, T.card ≤ B ∧ ∀ (a : Sparse3D.ShiftCount.Seed H), ∃ t ∈ T, Sparse3D.ShiftCount.landing t p a ∈ Y
+Sparse3D.ShiftCount.transverse {e f : Sparse3D.Dir} (hne : e ≠ f) {a b z : ℤ}
+  (h : e.offset (f.pull (a, a, z)) = e.offset (f.pull (b, b, z))) : a = b
+'Sparse3D.ShiftCount.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.ShiftCount.mixed_decode {H : ℕ} {T : Sparse3D.ShiftCount.Term H} {p : Sparse3D.Lattice}
+  {a b : Sparse3D.ShiftCount.Seed H} {e f : Sparse3D.Dir} (he : e ∈ T.active) (hf : f ∈ T.active) (hne : e ≠ f)
+  (hl : Sparse3D.ShiftCount.landing T p a = Sparse3D.ShiftCount.landing T p b)
+  (ho : ∀ i ∉ {(e, false), (e, true), (f, false)}, a i = b i) : a = b
+'Sparse3D.ShiftCount.mixed_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.ShiftCount.single_decode {H : ℕ} {T : Sparse3D.ShiftCount.Term H} {p : Sparse3D.Lattice}
+  {a b : Sparse3D.ShiftCount.Seed H} {e : Sparse3D.Dir} (he : T.active = {e})
+  (hl : Sparse3D.ShiftCount.landing T p a = Sparse3D.ShiftCount.landing T p b)
+  (ho : ∀ i ∉ {(e, false), (e, true)}, a i = b i) : a = b
+'Sparse3D.ShiftCount.single_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.ShiftCount.seed_bound {H : ℕ} {Y : Finset Sparse3D.Lattice} {E : Finset (Sparse3D.ShiftCount.Seed H)}
+  {f : Sparse3D.ShiftCount.Seed H → Sparse3D.Lattice} (S : Finset Sparse3D.ShiftCount.Slot)
+  (h : ∀ (a b : Sparse3D.ShiftCount.Seed H), f a = f b → (∀ i ∉ S, a i = b i) → a = b) (hy : ∀ a ∈ E, f a ∈ Y) :
+  E.card ≤ Y.card * H ^ (12 - S.card)
+'Sparse3D.ShiftCount.seed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.ShiftCount.single_bound {H : ℕ} {e : Sparse3D.Dir} {T : Sparse3D.ShiftCount.Term H} (h : T.active = {e})
+  (p : Sparse3D.Lattice) (Y : Finset Sparse3D.Lattice) :
+  (Sparse3D.ShiftCount.hits T p Y).card ≤ (Sparse3D.ShiftCount.slice Y e (e.offset p)).card * H ^ 10
+'Sparse3D.ShiftCount.single_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.ShiftCount.mixed_bound {H : ℕ} {e f : Sparse3D.Dir} {T : Sparse3D.ShiftCount.Term H} (he : e ∈ T.active)
+  (hf : f ∈ T.active) (hne : e ≠ f) (p : Sparse3D.Lattice) (Y : Finset Sparse3D.Lattice) :
+  (Sparse3D.ShiftCount.hits T p Y).card ≤ Y.card * H ^ 9
+'Sparse3D.ShiftCount.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.ShiftCount.cubic_or_plane {H : ℕ} {p : Sparse3D.Lattice} {Y : Finset Sparse3D.Lattice} {B : ℕ}
+  (h : Sparse3D.ShiftCount.Forces p Y B H) (hh : 0 < H) :
+  H ^ 3 ≤ B * Y.card ∨ ∃ e, H ^ 2 ≤ B * (Sparse3D.ShiftCount.slice Y e (e.offset p)).card
+'Sparse3D.ShiftCount.cubic_or_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.ShiftCount.extract {X Y : Finset Sparse3D.Lattice} {A B C H R : ℕ} (hX : X ⊆ Y) (hY : Y.card ≤ A * R ^ 2)
+  (hR : B * A * C ^ 3 < R) (hH : R ≤ C * H) (hf : ∀ p ∈ X, Sparse3D.ShiftCount.Forces p Y B H) :
+  ∃ P,
+    P.card ≤ 6 * (B * A * C ^ 2) ∧
+      (∀ p ∈ X, ∃ l ∈ P, Sparse3D.On l p) ∧ ∀ l ∈ P, R ^ 2 ≤ C ^ 2 * B * (Finset.filter (Sparse3D.On l) Y).card
+'Sparse3D.ShiftCount.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.ShiftCount.chain_support {M H : ℕ} (_hM : 0 < M) (a : Sparse3D.ShiftCount.Seed H)
+  (w : Sparse3D.Dir → Sparse3D.ShiftCount.Choice M → ℂ) (L : List Sparse3D.Dir) (hd : L.Nodup) (u : Sparse3D.Field)
+  (p : Sparse3D.Lattice) (h : Sparse3D.ShiftCount.chain a w L u p ≠ u p) :
+  ∃ E, E.Nonempty ∧ E ⊆ L.toFinset ∧ ∃ j, u (p + ∑ e ∈ E, Sparse3D.ShiftCount.displacement a e (j e)) ≠ 0
+'Sparse3D.ShiftCount.chain_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.ShiftCount.forces_from_chain {M H R : ℕ} {u : Sparse3D.Field} {p : Sparse3D.Lattice} (hM : 0 < M)
+  (hR : 12 * M * H ≤ R) (hp : p ∈ Sparse3D.suppIn u ↑R)
+  (hc : ∀ (a : Sparse3D.ShiftCount.Seed H), ∃ w, Sparse3D.ShiftCount.chain a w Finset.univ.toList u p = 0) :
+  Sparse3D.ShiftCount.Forces p (Sparse3D.suppIn u (2 * ↑R)) (Sparse3D.ShiftCount.budget M) H
+'Sparse3D.ShiftCount.forces_from_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.ShiftCount.cover_from_cancellation {M R A : ℕ} {u : Sparse3D.Field} (hm : 0 < M) (hr : 1000 * M ≤ R)
+  (hbig : Sparse3D.ShiftCount.budget M * A * (2000 * M) ^ 3 < R) (hb : (Sparse3D.suppIn u (30 * ↑R)).card ≤ A * R ^ 2)
+  (h : Sparse3D.ShiftCount.Cancels M R u) :
+  ∃ P,
+    P.card ≤ 6 * (Sparse3D.ShiftCount.budget M * A * (2000 * M) ^ 2) ∧
+      Sparse3D.FamilyCovers P (↑R) u ∧
+        ∀ l ∈ P,
+          R ^ 2 ≤
+            (2000 * M) ^ 2 * Sparse3D.ShiftCount.budget M *
+              (Finset.filter (Sparse3D.On l) (Sparse3D.suppIn u (2 * ↑R))).card
+'Sparse3D.ShiftCount.cover_from_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.ShiftCount.local_of_cancellation (h : Sparse3D.ShiftCount.CancellationInput) : Sparse3D.LocalInverse
+'Sparse3D.ShiftCount.local_of_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.ShiftCount.consequences (h : Sparse3D.ShiftCount.CancellationInput) :
+  (∀ (u : Sparse3D.Field),
+      Sparse3D.Harmonic u →
+        (Sparse3D.Sparse u ↔ ∃ P, Sparse3D.GlobalCover P u) ∧
+          ((∃ P, Sparse3D.GlobalCover P u) ↔ Sparse3D.Algebraic.Proper u)) ∧
+    Filter.Tendsto (fun n => ↑(Sparse3D.m3 n) / (2 * ↑n + 1) ^ 2) Filter.atTop (nhds 1) ∧
+      ∀ (A : ℝ),
+        0 < A →
+          ∃ C,
+            ∀ᶠ (R : ℕ) in Filter.atTop,
+              ∀ (u : Sparse3D.Field),
+                Sparse3D.HarmonicIn (30 * ↑R - 1) u →
+                  ↑(Sparse3D.suppIn u (30 * ↑R)).card ≤ A * ↑R ^ 2 →
+                    ∃ W,
+                      W.card ≤ ⌊A / 3480⌋₊ ∧ Sparse3D.FamilyCovers W (↑R) u ∧ (Sparse3D.Sharp.holes W u ↑R).card ≤ C * R
+'Sparse3D.ShiftCount.consequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked axiom dependencies of all 929 logical declarations. Union = [Quot.sound, Classical.choice, propext]
