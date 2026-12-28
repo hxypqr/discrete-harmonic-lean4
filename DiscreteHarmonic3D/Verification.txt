@@ -1,29 +1,19 @@
 Lean 4.32.1
 mathlib 520045ab14e26149ee970e2e617ca04b09bde5d6
-Cached dependency override used during local verification on 2026-12-28.
+Cached dependency override used during local verification on 2026-12-29.
 The proofs retain their printed hypotheses. See README.md and External.md.
 
 lake --packages=.lake/local.json build
-✔ [8685/8697] Built Sparse3D.Interpolation (11s)
-✔ [8686/8697] Built Sparse3D.GeometricInputs (12s)
-✔ [8687/8697] Built Sparse3D.FilterLift (11s)
-✔ [8688/8697] Built Sparse3D.Continua (11s)
-✔ [8689/8697] Built Sparse3D.NarrowPower (11s)
-✔ [8690/8697] Built Sparse3D.LatticeInputs (11s)
-✔ [8691/8697] Built Sparse3D.Reverse (11s)
-✔ [8692/8697] Built Sparse3D.StrongTangent (11s)
-✔ [8693/8697] Built Sparse3D.FiniteArea (12s)
-✔ [8694/8697] Built Sparse3D.Window (11s)
-✔ [8695/8697] Built Sparse3D.Rectifiable (11s)
-✔ [8696/8697] Built Sparse3D (10s)
-Build completed successfully (8697 jobs).
+✔ [8715/8717] Built Sparse3D.FrontNormalize (11s)
+✔ [8716/8717] Built Sparse3D (10s)
+Build completed successfully (8717 jobs).
 
 lake --packages=.lake/local.json env lean --run ReplayChecked.lean
 Generated recursion helper Sparse3D.isolate._unsafe_rec
 Generated recursion helper Sparse3D.Zeros.applyRoots._unsafe_rec
 Generated recursion helper Sparse3D.Lines.vertical._unsafe_rec
 Generated recursion helper Sparse3D.Lines.horizontal._unsafe_rec
-Replaying 1196 logical declarations from 42 modules, excluding 4 generated helpers.
+Replaying 1562 logical declarations from 62 modules, excluding 4 generated helpers.
 Kernel replay into mathlib succeeded, including Sparse3D.slab_lift.
 
 lake --packages=.lake/local.json env lean Audit.lean
@@ -670,4 +660,205 @@ Sparse3D.Slices.limit_geometry (G : Sparse3D.External.Extension) (W : Sparse3D.E
                 Sparse3D.Slices.maxDeviation S x (Sparse3D.Slices.translatedPlane x V) =o[nhdsWithin 0 (Set.Ioi 0)]
                   fun r => r
 'Sparse3D.Slices.limit_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked axiom dependencies of all 1196 logical declarations. Union = [Quot.sound, Classical.choice, propext]
+def Sparse3D.Blowup.Thin : (ℕ → ℕ) → (ℕ → Sparse3D.Field) → Prop :=
+fun R v =>
+  Filter.Tendsto R Filter.atTop Filter.atTop ∧
+    (∀ (n : ℕ), Sparse3D.HarmonicIn (26 * ↑(R n)) (v n)) ∧
+      ∀ (M : ℕ), ∀ᶠ (n : ℕ) in Filter.atTop, M * (Sparse3D.suppIn (v n) (26 * ↑(R n))).card ≤ R n ^ 3
+def Sparse3D.Blowup.PortInput : Prop :=
+∀ {R : ℕ → ℕ} {u : ℕ → Sparse3D.Field} {a : ℕ} {X : Set Sparse3D.Slices.E},
+  22 ≤ a →
+    a ≤ 23 →
+      Sparse3D.Blowup.Thin R u →
+        Sparse3D.Blowup.Limit R u a X → Sparse3D.Slices.Ports (Sparse3D.Blowup.window X) X (1 / 4)
+def Sparse3D.Blowup.NormalInput : Prop :=
+∀ {R : ℕ → ℕ} {u : ℕ → Sparse3D.Field} {X : Set Sparse3D.Slices.E},
+  Sparse3D.Blowup.Thin R u →
+    Sparse3D.Blowup.Limit R u 23 X →
+      ∀ x ∈ Sparse3D.Blowup.window X,
+        ∀ (V : Submodule ℝ Sparse3D.Slices.E),
+          Module.finrank ℝ ↥V = 2 →
+            Sparse3D.Slices.StrongTangent (Sparse3D.Blowup.window X) x (Sparse3D.Slices.translatedPlane x V) →
+              Sparse3D.Blowup.Characteristic (Sparse3D.Slices.translatedPlane x V) x
+def Sparse3D.Blowup.EscapeInput : Prop :=
+∀ {R : ℕ → ℕ} {u : ℕ → Sparse3D.Field} {a : ℕ} {X : Set Sparse3D.Slices.E},
+  22 ≤ a →
+    a ≤ 23 →
+      Sparse3D.Blowup.Thin R u →
+        Sparse3D.Blowup.Limit R u a X → Sparse3D.Slices.Escape (Sparse3D.Blowup.window X) X (1 / 4)
+def Sparse3D.Blowup.layers : Fin 3 → Sparse3D.Lattice → Sparse3D.Lattice → Prop :=
+fun i p q =>
+  Sparse3D.Blowup.entry q i = Sparse3D.Blowup.entry p i ∨ Sparse3D.Blowup.entry q i = Sparse3D.Blowup.entry p i + 1
+def Sparse3D.Blowup.Packet : Prop :=
+∀ (u : Sparse3D.Field) (R N : ℕ) (i : Fin 3) (p : Sparse3D.Lattice) (B : Finset Sparse3D.Lattice),
+  4 ≤ N →
+    10 * N ≤ R →
+      Sparse3D.HarmonicIn (26 * ↑R) u →
+        p ∈ B →
+          (∀ q ∈ B, q ∈ Sparse3D.suppIn u (21 * ↑R) ∧ Sparse3D.Blowup.layers i p q) →
+            (∀ q ∈ B,
+                ∀ w ∈ Sparse3D.suppIn u (22 * ↑R),
+                  Sparse3D.Blowup.layers i p w → w - q ∈ Sparse3D.box (4 * ↑N + 2) → w ∈ B) →
+              N ^ 3 ≤ 32 * (Sparse3D.suppIn u (26 * ↑R)).card
+Sparse3D.Blowup.propagation_count (u : Sparse3D.Field) (r : ℤ) (j : ℕ) :
+  (Sparse3D.suppIn (Sparse3D.ShiftCount.D^[j] u) r).card ≤
+    (Sparse3D.box (6 * ↑j)).card * (Sparse3D.suppIn u (r + 6 * ↑j)).card
+'Sparse3D.Blowup.propagation_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.bad_sequence (h : ¬Sparse3D.ShiftCount.UniformOrder) :
+  ∃ A R j u,
+    Filter.Tendsto R Filter.atTop Filter.atTop ∧
+      Filter.Tendsto j Filter.atTop Filter.atTop ∧ ∀ (n : ℕ), Sparse3D.Blowup.Failure A (R n) (j n) (u n)
+'Sparse3D.Blowup.bad_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.compact_limit {a : ℕ} {R : ℕ → ℕ} {u : ℕ → Sparse3D.Field} (hr : ∀ (n : ℕ), 0 < R n)
+  (hne : ∀ (n : ℕ), (Sparse3D.suppIn (u n) (↑a * ↑(R n))).Nonempty) :
+  ∃ Y φ, StrictMono φ ∧ Sparse3D.Blowup.Limit (R ∘ φ) (u ∘ φ) a Y
+'Sparse3D.Blowup.compact_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.extract_pair (h : ¬Sparse3D.ShiftCount.UniformOrder) : ∃ A R j u X Y, Sparse3D.Blowup.Pair A R j u X Y
+'Sparse3D.Blowup.extract_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.Pair.no_flat {A : ℕ} {R j : ℕ → ℕ} {u : ℕ → Sparse3D.Field} {X Y : Set Sparse3D.Slices.E}
+  {x : Sparse3D.Slices.E} (h : Sparse3D.Blowup.Pair A R j u X Y) (hx : x ∈ Y) (hd : dist x 0 < 19) :
+  ¬Sparse3D.Blowup.FlatAt (Sparse3D.Blowup.window X) x
+'Sparse3D.Blowup.Pair.no_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.uniform_of_limits (G : Sparse3D.External.Extension) (W : Sparse3D.External.Wang)
+  (C : Sparse3D.Slices.Coarea) (P : Sparse3D.Slices.Parametrization) (B : Sparse3D.Slices.TangentField)
+  (D₀ : Sparse3D.Slices.Decomposition) (M : Sparse3D.Slices.Approximation) (P₀ : Sparse3D.Blowup.PortInput)
+  (Q : Sparse3D.Blowup.EscapeInput) (N : Sparse3D.Blowup.NormalInput) : Sparse3D.ShiftCount.UniformOrder
+'Sparse3D.Blowup.uniform_of_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.directed_walk {u : Sparse3D.Field} {r : ℤ} {p : Sparse3D.Lattice} {k : ℕ}
+  (hh : Sparse3D.HarmonicIn (r + 2 * ↑k) u) (hp : p ∈ Sparse3D.box r) (hn : u p ≠ 0) (i : Fin 3) {s : ℤ}
+  (hs : s = 1 ∨ s = -1) :
+  ∃ q ∈ Sparse3D.box (2 * ↑k),
+    u (p + q) ≠ 0 ∧
+      ↑k ≤ s * Sparse3D.Blowup.entry q i ∧
+        s * Sparse3D.Blowup.entry q i ≤ 2 * ↑k ∧ Sparse3D.Blowup.taxicab q ≤ 2 * (s * Sparse3D.Blowup.entry q i)
+'Sparse3D.Blowup.directed_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.Gain.limit {X : Set Sparse3D.Slices.E} {R : ℕ → ℕ} {a : ℕ} {u : ℕ → Sparse3D.Field}
+  {x : Sparse3D.Slices.E} {f : Sparse3D.Slices.E → ℝ} {K c : ℝ} (hf : Sparse3D.Blowup.Gain x f K c) (ha : 22 ≤ a)
+  (ht : Sparse3D.Blowup.Thin R u) (hl : Sparse3D.Blowup.Limit R u a X) (hx : x ∈ X) (hx' : dist x 0 < 41 / 2) {r : ℝ}
+  (hr : 0 < r) (hr' : r ≤ 1) : ∃ y ∈ X, dist y x < r ∧ f x + c * r / 32 ≤ f y
+'Sparse3D.Blowup.Gain.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.directed_ports : Sparse3D.Blowup.PortInput
+'Sparse3D.Blowup.directed_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.octant {s : Sparse3D.Blowup.Signs} (hs : Sparse3D.Blowup.Signed s) {u : Sparse3D.Field} {k : ℕ} {r : ℤ}
+  {p : Sparse3D.Lattice} (hp : p ∈ Sparse3D.box r) (hh : Sparse3D.HarmonicIn (r + 2 * ↑k) u) (hn : u p ≠ 0) :
+  ∃ m, k ≤ m ∧ m ≤ 2 * k ∧ ((Sparse3D.Blowup.roll s)^[m] u p ≠ 0 ∨ (Sparse3D.Blowup.roll (-s))^[m] u p ≠ 0)
+'Sparse3D.Blowup.octant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.roll_endpoint {s : Sparse3D.Blowup.Signs} (hs : Sparse3D.Blowup.Signed s) {u : Sparse3D.Field}
+  {p : Sparse3D.Lattice} {g : Sparse3D.Lattice → ℝ} (hadd : ∀ (p q : Sparse3D.Lattice), g (p + q) = g p + g q)
+  (h0 : g 0 = 0) {c : ℝ} (hpos : ∀ (i : Fin 3), c ≤ g (Sparse3D.Blowup.axis s i)) {m : ℕ}
+  (hv : (Sparse3D.Blowup.roll s)^[m] u p ≠ 0) : ∃ q ∈ Sparse3D.box ↑m, u (p + q) ≠ 0 ∧ ↑m * c ≤ g q
+'Sparse3D.Blowup.roll_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.dominant {v : Sparse3D.Slices.E} (i : Fin 3) {t : ℝ} (ht : t < |v.ofLp i|)
+  (hb : ∀ (j : Fin 3), j ≠ i → |v.ofLp j| ≤ t) : Sparse3D.Blowup.Motion v (|v.ofLp i| - t)
+'Sparse3D.Blowup.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.normal_characteristic {x : Sparse3D.Slices.E} {V : Submodule ℝ Sparse3D.Slices.E}
+  {v : Sparse3D.Slices.E} (hn : v ≠ 0)
+  (h : ∀ y ∈ Sparse3D.Slices.translatedPlane x V, Sparse3D.Blowup.form v y = Sparse3D.Blowup.form v x)
+  (hm : ∀ (c : ℝ), 0 < c → ¬Sparse3D.Blowup.Motion v c) :
+  Sparse3D.Blowup.Characteristic (Sparse3D.Slices.translatedPlane x V) x
+'Sparse3D.Blowup.normal_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.characteristic_normals : Sparse3D.Blowup.NormalInput
+'Sparse3D.Blowup.characteristic_normals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.collar_exists {X : Set Sparse3D.Slices.E} {p : Sparse3D.Slices.E} {i : Fin 3} (hc : IsCompact X)
+  (hp : p ∈ X)
+  (hn : ¬∃ A ⊆ Sparse3D.Slices.slice i X (p.ofLp i), IsPreconnected A ∧ p ∈ A ∧ ∃ b ∈ A, 1 / 4 ≤ dist b p) :
+  ∃ K δ η, Sparse3D.Blowup.Collar X i p K δ η
+'Sparse3D.Blowup.collar_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.packet_scale {R : ℕ → ℕ} {u : ℕ → Sparse3D.Field} (ht : Sparse3D.Blowup.Thin R u) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    0 < R n ∧
+      1 / ↑(R n) < ε ∧
+        ∃ N, 4 ≤ N ∧ 10 * N ≤ R n ∧ 12 * ↑N / ↑(R n) < ε ∧ 32 * (Sparse3D.suppIn (u n) (26 * ↑(R n))).card < N ^ 3
+'Sparse3D.Blowup.packet_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.section_escape (H : Sparse3D.Blowup.Packet) : Sparse3D.Blowup.EscapeInput
+'Sparse3D.Blowup.section_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.order_of_packet (G : Sparse3D.External.Extension) (W : Sparse3D.External.Wang)
+  (C : Sparse3D.Slices.Coarea) (P : Sparse3D.Slices.Parametrization) (B : Sparse3D.Slices.TangentField)
+  (D₀ : Sparse3D.Slices.Decomposition) (M : Sparse3D.Slices.Approximation) (H : Sparse3D.Blowup.Packet) :
+  Sparse3D.ShiftCount.UniformOrder
+'Sparse3D.Blowup.order_of_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.inverse_of_packet (G : Sparse3D.External.Extension) (W : Sparse3D.External.Wang)
+  (C : Sparse3D.Slices.Coarea) (P : Sparse3D.Slices.Parametrization) (B : Sparse3D.Slices.TangentField)
+  (D₀ : Sparse3D.Slices.Decomposition) (M : Sparse3D.Slices.Approximation) (H : Sparse3D.Blowup.Packet) :
+  Sparse3D.LocalInverse
+'Sparse3D.Blowup.inverse_of_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Sparse3D.Front.Rec.{u_1} {F : Type u_1} [Field F] (A B C₀ c : F) (f : ℕ → ℕ → F) : Prop
+number of parameters: 7
+fields:
+  Sparse3D.Front.Rec.top : ∀ (n : ℕ), f 0 n = c
+  Sparse3D.Front.Rec.one : ∀ (n : ℕ), 1 ≤ n → f 1 (n + 1) - f 1 n = A * f 0 n
+  Sparse3D.Front.Rec.step : ∀ (j n : ℕ),
+      j + 2 ≤ n → f (j + 2) (n + 1) - f (j + 2) n = A * f (j + 1) n + B * f j n + C₀ * f j (n - 1)
+constructor:
+  Sparse3D.Front.Rec.mk.{u_1} {F : Type u_1} [Field F] {A B C₀ c : F} {f : ℕ → ℕ → F} (top : ∀ (n : ℕ), f 0 n = c)
+    (one : ∀ (n : ℕ), 1 ≤ n → f 1 (n + 1) - f 1 n = A * f 0 n)
+    (step : ∀ (j n : ℕ), j + 2 ≤ n → f (j + 2) (n + 1) - f (j + 2) n = A * f (j + 1) n + B * f j n + C₀ * f j (n - 1)) :
+    Sparse3D.Front.Rec A B C₀ c f
+structure Sparse3D.Blowup.RowEvolution (h : ℤ) (b : Sparse3D.Blowup.LP) (F : ℕ → ℤ → Sparse3D.Blowup.LP) : Prop
+number of parameters: 3
+fields:
+  Sparse3D.Blowup.RowEvolution.start : ∀ n ≤ 1, ∀ (s : ℤ), h < s → F n s = 0
+  Sparse3D.Blowup.RowEvolution.step : ∀ (n : ℕ) (s : ℤ),
+      F (n + 2) s = 6 * F (n + 1) s - (1 + LaurentPolynomial.T 1) * F (n + 1) (s - 1) - b * F (n + 1) (s + 1) - F n s
+constructor:
+  Sparse3D.Blowup.RowEvolution.mk {h : ℤ} {b : Sparse3D.Blowup.LP} {F : ℕ → ℤ → Sparse3D.Blowup.LP}
+    (start : ∀ n ≤ 1, ∀ (s : ℤ), h < s → F n s = 0)
+    (step :
+      ∀ (n : ℕ) (s : ℤ),
+        F (n + 2) s =
+          6 * F (n + 1) s - (1 + LaurentPolynomial.T 1) * F (n + 1) (s - 1) - b * F (n + 1) (s + 1) - F n s) :
+    Sparse3D.Blowup.RowEvolution h b F
+Sparse3D.Blowup.moment_bound (n : ℕ) (S : Finset ℤ) (c : ℤ → ℂ) (m : ℤ) (hm : m ∈ S) (hn : c m ≠ 0)
+  (hv : ∀ k < n, ∑ j ∈ S, c j * ↑j ^ k = 0) : n < S.card
+'Sparse3D.Blowup.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.sparse_laurent (n : ℕ) (f : Sparse3D.Blowup.LP) (hf : f ≠ 0)
+  (hd : (1 + LaurentPolynomial.T 1) ^ n ∣ f) : n < f.coeff.support.card
+'Sparse3D.Blowup.sparse_laurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Blowup.RowEvolution.row_count {h : ℤ} {b : Sparse3D.Blowup.LP} {F : ℕ → ℤ → Sparse3D.Blowup.LP}
+  (hf : Sparse3D.Blowup.RowEvolution h b F) (n j : ℕ) (hne : F (n + 1) (h + ↑n - ↑j) ≠ 0) :
+  n - j < (F (n + 1) (h + ↑n - ↑j)).coeff.support.card
+'Sparse3D.Blowup.RowEvolution.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Front.leading.{u_1} {F : Type u_1} [Field F] {A B C₀ c : F} {f : ℕ → ℕ → F} (h : Sparse3D.Front.Rec A B C₀ c f)
+  (j n : ℕ) (hn : j ≤ n) : Sparse3D.Front.diff j (f j) n = A ^ j * c
+'Sparse3D.Front.leading' depends on axioms: [propext, Quot.sound]
+Sparse3D.Front.represent.{u_1} {F : Type u_1} [Field F] {A B C₀ c : F} {f : ℕ → ℕ → F} [CharZero F]
+  (h : Sparse3D.Front.Rec A B C₀ c f) {j m : ℕ} (hm : j ≤ m) :
+  Polynomial.eval (↑m) (Sparse3D.Front.poly f j) = f j (j + m)
+'Sparse3D.Front.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Front.degree.{u_1} {F : Type u_1} [Field F] {A B C₀ c : F} {f : ℕ → ℕ → F} [CharZero F]
+  (h : Sparse3D.Front.Rec A B C₀ c f) (ha : A ≠ 0) (hc : c ≠ 0) (j : ℕ) :
+  (Sparse3D.Front.poly f j).natDegree = j ∧ Sparse3D.Front.poly f j ≠ 0
+'Sparse3D.Front.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Front.many.{u_1} {F : Type u_1} [Field F] [CharZero F] {A B C₀ c : F} {f : ℕ → ℕ → F}
+  (h : Sparse3D.Front.Rec A B C₀ c f) (ha : A ≠ 0) (hc : c ≠ 0) {N j : ℕ} (hj : 4 * j ≤ N) :
+  3 * N ≤ 4 * (Sparse3D.Front.active f N j).card
+'Sparse3D.Front.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Front.cubic.{u_1, u_2} {F : Type u_1} [Field F] [CharZero F] {A B C₀ c : F} {f : ℕ → ℕ → F} {X : Type u_2}
+  (h : Sparse3D.Front.Rec A B C₀ c f) (ha : A ≠ 0) (hc : c ≠ 0) (N : ℕ) (S : Finset X) (line : ℕ → ℕ → Finset X)
+  (hs : ∀ j ∈ Finset.range (N / 4 + 1), ∀ n ∈ Sparse3D.Front.active f N j, line j n ⊆ S)
+  (hl : ∀ j ∈ Finset.range (N / 4 + 1), ∀ n ∈ Sparse3D.Front.active f N j, n - j ≤ (line j n).card)
+  (hd : ∀ (j k n m : ℕ), j ≠ k ∨ n ≠ m → Disjoint (line j n) (line k m)) : N ^ 3 ≤ 32 * S.card
+'Sparse3D.Front.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Front.cubic_rows.{u_1, u_2} {F : Type u_1} [Field F] [CharZero F] {A B C₀ c : F} {f : ℕ → ℕ → F} {X : Type u_2}
+  (h : Sparse3D.Front.Rec A B C₀ c f) (ha : A ≠ 0) (hc : c ≠ 0) {q : ℤ} {b : Sparse3D.Blowup.LP}
+  {U : ℕ → ℤ → Sparse3D.Blowup.LP} (hu : Sparse3D.Blowup.RowEvolution q b U) (N : ℕ) (S : Finset X) (e : ℕ → ℕ → ℤ → X)
+  (hinj : ∀ (j k n m : ℕ) (a z : ℤ), e j n a = e k m z → j = k ∧ n = m ∧ a = z)
+  (hr : ∀ j ∈ Finset.range (N / 4 + 1), ∀ n ∈ Sparse3D.Front.active f N j, U (n + 1) (q + ↑n - ↑j) ≠ 0)
+  (hs :
+    ∀ j ∈ Finset.range (N / 4 + 1),
+      ∀ n ∈ Sparse3D.Front.active f N j, ∀ z ∈ (U (n + 1) (q + ↑n - ↑j)).coeff.support, e j n z ∈ S) :
+  N ^ 3 ≤ 32 * S.card
+'Sparse3D.Front.cubic_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Front.beyond {q : ℤ} {b : Sparse3D.Blowup.LP} {U : ℕ → ℤ → Sparse3D.Blowup.LP}
+  (h : Sparse3D.Blowup.RowEvolution q b U) (n : ℕ) (s : ℤ) (hs : q + ↑(n - 1) < s) : U n s = 0
+'Sparse3D.Front.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Front.normalized.{u_1} {F : Type u_1} [Field F] {q : ℤ} {b : Sparse3D.Blowup.LP}
+  {U : ℕ → ℤ → Sparse3D.Blowup.LP} (h : Sparse3D.Blowup.RowEvolution q b U) (φ : Sparse3D.Blowup.LP →+* F) {v : F}
+  (hv : φ (1 + LaurentPolynomial.T 1) * v = -1) :
+  Sparse3D.Front.Rec (6 * v) (-φ b * v) (-v ^ 2) (φ (U 1 q)) (Sparse3D.Front.normRow U q φ v)
+'Sparse3D.Front.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse3D.Front.row_active.{u_1} {F : Type u_1} [Field F] {q : ℤ} {U : ℕ → ℤ → Sparse3D.Blowup.LP}
+  (φ : Sparse3D.Blowup.LP →+* F) {v : F} {j n N : ℕ}
+  (hn : n ∈ Sparse3D.Front.active (Sparse3D.Front.normRow U q φ v) N j) : U (n + 1) (q + ↑n - ↑j) ≠ 0
+'Sparse3D.Front.row_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked axiom dependencies of all 1562 logical declarations. Union = [Quot.sound, Classical.choice, propext]

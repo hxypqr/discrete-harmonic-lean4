@@ -217,6 +217,80 @@ import Sparse3D
 #check Sparse3D.Slices.limit_geometry
 #print axioms Sparse3D.Slices.limit_geometry
 
+#print Sparse3D.Blowup.Thin
+#print Sparse3D.Blowup.PortInput
+#print Sparse3D.Blowup.NormalInput
+#print Sparse3D.Blowup.EscapeInput
+#print Sparse3D.Blowup.layers
+#print Sparse3D.Blowup.Packet
+#check Sparse3D.Blowup.propagation_count
+#print axioms Sparse3D.Blowup.propagation_count
+#check Sparse3D.Blowup.bad_sequence
+#print axioms Sparse3D.Blowup.bad_sequence
+#check Sparse3D.Blowup.compact_limit
+#print axioms Sparse3D.Blowup.compact_limit
+#check Sparse3D.Blowup.extract_pair
+#print axioms Sparse3D.Blowup.extract_pair
+#check Sparse3D.Blowup.Pair.no_flat
+#print axioms Sparse3D.Blowup.Pair.no_flat
+#check Sparse3D.Blowup.uniform_of_limits
+#print axioms Sparse3D.Blowup.uniform_of_limits
+#check Sparse3D.Blowup.directed_walk
+#print axioms Sparse3D.Blowup.directed_walk
+#check Sparse3D.Blowup.Gain.limit
+#print axioms Sparse3D.Blowup.Gain.limit
+#check Sparse3D.Blowup.directed_ports
+#print axioms Sparse3D.Blowup.directed_ports
+#check Sparse3D.Blowup.octant
+#print axioms Sparse3D.Blowup.octant
+#check Sparse3D.Blowup.roll_endpoint
+#print axioms Sparse3D.Blowup.roll_endpoint
+#check Sparse3D.Blowup.dominant
+#print axioms Sparse3D.Blowup.dominant
+#check Sparse3D.Blowup.normal_characteristic
+#print axioms Sparse3D.Blowup.normal_characteristic
+#check Sparse3D.Blowup.characteristic_normals
+#print axioms Sparse3D.Blowup.characteristic_normals
+#check Sparse3D.Blowup.collar_exists
+#print axioms Sparse3D.Blowup.collar_exists
+#check Sparse3D.Blowup.packet_scale
+#print axioms Sparse3D.Blowup.packet_scale
+#check Sparse3D.Blowup.section_escape
+#print axioms Sparse3D.Blowup.section_escape
+#check Sparse3D.Blowup.order_of_packet
+#print axioms Sparse3D.Blowup.order_of_packet
+#check Sparse3D.Blowup.inverse_of_packet
+#print axioms Sparse3D.Blowup.inverse_of_packet
+
+#print Sparse3D.Front.Rec
+#print Sparse3D.Blowup.RowEvolution
+#check Sparse3D.Blowup.moment_bound
+#print axioms Sparse3D.Blowup.moment_bound
+#check Sparse3D.Blowup.sparse_laurent
+#print axioms Sparse3D.Blowup.sparse_laurent
+#check Sparse3D.Blowup.RowEvolution.row_count
+#print axioms Sparse3D.Blowup.RowEvolution.row_count
+#check Sparse3D.Front.leading
+#print axioms Sparse3D.Front.leading
+#check Sparse3D.Front.represent
+#print axioms Sparse3D.Front.represent
+#check Sparse3D.Front.degree
+#print axioms Sparse3D.Front.degree
+#check Sparse3D.Front.many
+#print axioms Sparse3D.Front.many
+#check Sparse3D.Front.cubic
+#print axioms Sparse3D.Front.cubic
+#check Sparse3D.Front.cubic_rows
+#print axioms Sparse3D.Front.cubic_rows
+
+
+#check Sparse3D.Front.beyond
+#print axioms Sparse3D.Front.beyond
+#check Sparse3D.Front.normalized
+#print axioms Sparse3D.Front.normalized
+#check Sparse3D.Front.row_active
+#print axioms Sparse3D.Front.row_active
+
 /- Inspect every logical declaration, including private and generated lemmas. -/
 set_option maxHeartbeats 0 in
 run_cmd do

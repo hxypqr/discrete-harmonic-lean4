@@ -11,7 +11,7 @@ See [LatticeInputs](Sparse3D/LatticeInputs.lean) and [FiniteArea](Sparse3D/Finit
 | `External.Extension` | Guadie and Malinnikova, [arXiv:1306.1418](https://arxiv.org/pdf/1306.1418), Proposition 3 | Dimension three, real data, radius N at least one, degree at most 6N(3−1)+1. We require the equation through the closed cube. This uses a buffer in applying the local result. The extension agrees on the full cube and is harmonic on the entire lattice. |
 | `External.Wang` | Wang, [arXiv:2608.01673v2](https://arxiv.org/pdf/2608.01673v2), Theorem 1.1 | d = 3, complex-valued harmonic functions, nonzero at the center, K₃ = 2 and δ₃ = 0. The uniform positive lower bound is cN², with upper bound (2N+1)². No degree enters the constant. |
 
-Only one real coordinate of a nonzero complex value needs to be nonzero. Projection, application of extension and comparison with the global minimum are in `local_min`. The lower bound, disjoint packing and the compact net construction are separate checked theorems. The limiting argument uses the actual maps from lattice sites to scaled Euclidean points. `InnerLimit` states the budget and the direction of support approximation needed for the upper bound. Existence of a limiting subsequence remains a separate task.
+Only one real coordinate of a nonzero complex value needs to be nonzero. Projection, application of extension and comparison with the global minimum are in `local_min`. The lower bound, disjoint packing and the compact net construction are separate checked theorems. The limiting argument uses the actual maps from lattice sites to scaled Euclidean points. `InnerLimit` states the budget and the direction of support approximation needed for the upper bound. Existence of simultaneous limiting subsequences is proved in [TwoLimits](Sparse3D/TwoLimits.lean).
 
 ## Coordinate sections
 
@@ -27,8 +27,10 @@ The ambient metric is Euclidean. A coordinate projection has target the real lin
 
 [GeometricInputs](Sparse3D/GeometricInputs.lean) and [Rectifiable](Sparse3D/Rectifiable.lean) give the exact types. The two conventions for a Lipschitz parametrization, on a subset or on the whole plane, agree in Euclidean spaces by Lipschitz extension. The reference comparison uses that standard equivalence. The Lean inputs specify the convention separately for each occurrence.
 
-## Unproved steps in the manuscript
+## Remaining internal estimate
 
-`Slices.Ports`, `Slices.Escape` and `ShiftCount.UniformOrder` are internal obligations. The first two are a local formulation on a relatively open inner set in a larger compact piece. The escape distance and available arc size can be shrunk to one common positive number. Deducing the compact-window hypotheses for the actual supports, two-layer propagation, the normal classification and the nested bad-scale exclusion still require work. Neither section nullity nor a tangent plane on its own supplies a uniform mixed order. The optional higher-dimensional and Zariski-dimension arguments outside this chain are not covered by this source check.
+[PacketScale](Sparse3D/PacketScale.lean) defines the finite proposition `Sparse3D.Blowup.Packet`. For 4 ≤ N and 10N ≤ R, take a field harmonic through the cube of radius 26R. Let B be a nonempty set of active sites in the cube of radius 21R on two adjacent layers through a chosen site. Every active site on those layers in the cube of radius 22R within coordinate distance 4N+2 of a site in B must also belong to B. The required conclusion is N³ ≤ 32 times the total active count in the cube of radius 26R. This is a weakened consequence of the manuscript's localized two-layer propagation estimate. Its full proof remains open in Lean.
+
+The remaining passage from this estimate to the inverse theorem is formalized in [SectionEscape](Sparse3D/SectionEscape.lean). Its theorem `inverse_of_packet` has precisely the seven cited hypotheses above and the finite estimate as arguments. Directed crossings, compactness, classification of strong tangents and the exclusion of bad scales are proved in the project. The optional higher-dimensional and Zariski-dimension arguments outside this chain are not covered by this source check.
 
 Run `lake env lean Audit.lean` to inspect the definitions, including the internal hypotheses. For the verification record see [Verification.txt](Verification.txt).

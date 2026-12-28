@@ -4,3 +4,8 @@ import Sparse3D.SharpSlab
 import Sparse3D.Cancellation
 import Sparse3D.NarrowPower
 import Sparse3D.Rectifiable
+import Sparse3D.SectionEscape
+import Sparse3D.LaurentOrder
+import Sparse3D.FrontDegree
+import Sparse3D.FrontCount
+import Sparse3D.FrontNormalize
