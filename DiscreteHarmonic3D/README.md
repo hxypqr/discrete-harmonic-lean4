@@ -4,7 +4,7 @@ This project treats the three-dimensional results in Xiyu Hu's manuscript on one
 
 ## Scope
 
-The local inverse theorem for an arbitrary sparse harmonic field remains open in this development. The proposition `Sparse3D.LocalInverse` in [Global.lean](Sparse3D/Global.lean) states exactly the qualitative cover needed by subsequent results. It is a parameter of those implications. The newer shift-counting route derives this proposition from an explicit filter cancellation identity. Deriving that identity from harmonicity and sparse counts in arbitrary configurations is still open.
+The local inverse theorem for an arbitrary sparse harmonic field remains open in this development. The proposition `Sparse3D.LocalInverse` in [Global.lean](Sparse3D/Global.lean) states exactly the qualitative cover needed by subsequent results. It is a parameter of those implications. The shift-counting route now derives it from the uniform order of the mixed difference operator. Establishing this uniform order from local harmonicity and the support count remains open.
 
 The following results have no local inverse parameter.
 
@@ -21,6 +21,17 @@ The following results have no local inverse parameter.
 | Local-to-global compactness | [UniformCover.global](Sparse3D/Global.lean) | Uniformly bounded plane counts on every finite cube imply one global cover of the same cardinality. |
 | Extremizer on one plane | [model_card, m3_upper](Sparse3D/Minimum.lean) | For N ≥ 1 a normalized harmonic example has exactly 2N(2N+1) support points by arranging one missing height. This is optimal on the chosen single plane and yields the same upper bound for the unrestricted minimum. |
 
+## Mixed differences and geometry of limits
+
+The remaining `ShiftCount.UniformOrder` is a local statement. For each fixed A it asks for one positive M that works for all sufficiently large R and all fields satisfying the stated budget on the outer cube. The operator D is the product over the six directions of identity plus the corresponding diagonal shift. The conclusion is that D iterated M times vanishes on the cube of radius 10R.
+
+* [Interpolation](Sparse3D/Interpolation.lean) uses the finite row and column zero estimates to show that an M by 2M grid determines the central value. Factoring a linear functional through this grid produces universal weights. [FilterLift](Sparse3D/FilterLift.lean) transports the weights through each of the six orientations, commuting the remaining factors and accounting for lost layers. This replaces the Laurent-polynomial division in the manuscript. Theorems `inverse_of_order` and `heavy_cover` use only the uniform order as their unresolved hypothesis.
+* [NarrowPower](Sparse3D/NarrowPower.lean) proves the local obstruction at a nonzero high mixed difference. A sufficiently wide buffered cube lying in a narrow characteristic slab forces that power to vanish there. The constants, the count budget and the bounds on the exponent occur in the statement.
+* [FiniteArea](Sparse3D/FiniteArea.lean) deduces local finiteness of H² from two lattice references and convergence data. [Continua](Sparse3D/Continua.lean) counts nondegenerate components and decomposes a constant-speed curve into compact bi-Lipschitz pieces up to a length-null set. [Reverse](Sparse3D/Reverse.lean) constructs a finite Borel slice measure and proves reverse absolute continuity by a fivefold covering. The argument in [GeometricInputs](Sparse3D/GeometricInputs.lean) uses a single weak tangent field before choosing the slice direction.
+* [Window](Sparse3D/Window.lean) proves the crossing and area estimates from directed paths and section continua. [Rectifiable](Sparse3D/Rectifiable.lean) combines these results in `Slices.limit_geometry`. It obtains rectifiability and the actual supremum estimate o(r) on closed coordinate cubes. The proof of the upgrade from approximate tangency is in [StrongTangent](Sparse3D/StrongTangent.lean).
+
+The [reference ledger](External.md) identifies the seven external specializations used in the limit-set theorem and the local geometric constructions that remain to be proved. In particular, the latter theorem is not yet a proof of `UniformOrder`.
+
 ## Random shifts and extraction of exact planes
 
 The [filter proof](Sparse3D/Cancellation.lean) shifts the remaining geometric question from finding planes to proving cancellation for a finite family of translation operators. For each orientation the factor has constant coefficient 1 and arbitrary scalar weights on the shifts
@@ -34,7 +45,7 @@ Here d is the signed diagonal, h is the third coordinate direction, and each of 
 3. [cubic_or_plane](Sparse3D/Shift.lean) counts the full finite choice space. If every seed has a successful term among at most B terms and the target set is Y, either H³ ≤ B|Y| or one characteristic plane through the original point contains at least H²/B sites of Y.
 4. [extract](Sparse3D/Extract.lean) selects every qualifying plane and bounds their total number by summing disjoint slices of each orientation. [cover_from_cancellation](Sparse3D/Cancellation.lean) combines these results, with a quantitative witness bound for every selected plane, without using harmonicity.
 
-The three conclusions below also follow via `ShiftCount.consequences` from `ShiftCount.CancellationInput`. That input does not assume a covering, a density estimate or an anti-concentration estimate. In the manuscript, the preceding steps involve the uniform mixed-difference order, the geometry of rescaled supports and the local Laurent-operator calculation. These remain separate proof obligations. In particular, the proofs here do not claim to derive filter cancellation from the uniform power of the mixed-difference operator.
+The three conclusions below follow by applying `ShiftCount.consequences` to `ShiftCount.cancellation_of_order`. The latter theorem establishes the cancellation identity from `ShiftCount.UniformOrder`.
 
 ## Consequences that use LocalInverse
 
@@ -56,7 +67,7 @@ Lean 4.32.1 and the corresponding mathlib release are pinned. From this director
 lake exe cache get
 lake build
 lake env lean Audit.lean
-lake env lean --run Replay.lean
+lake env lean --run ReplayChecked.lean
 ```
 
 On PowerShell, `./Verify.ps1 -FetchCache` runs the same checks. Local verification used the cached copy of the pinned dependencies via a Lake package override. The standalone manifest uses Git dependencies. The replay program rejects additional axioms and unexpected unsafe declarations, omits generated executable recursion helpers, and checks the logical declarations again in an environment importing only mathlib. Axiom inspection alone does not discharge the explicit local inverse hypothesis.

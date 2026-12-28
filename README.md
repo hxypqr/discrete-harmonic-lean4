@@ -1,11 +1,15 @@
 # Discrete harmonic functions in dimensions two and three
 
-Partial Lean 4 formalization of Xiyu Hu's *A One-Sided Liouville Theorem and a Critical Sparse-Support Inverse Theorem for Discrete Harmonic Functions*. This development was produced with AI assistance.
+Lean 4 formalization of Xiyu Hu's *A One-Sided Liouville Theorem and a Critical Sparse-Support Inverse Theorem for Discrete Harmonic Functions*. This development was produced with AI assistance.
 
 | Project | Verified results | Remaining input |
 | --- | --- | --- |
-| [DiscreteHarmonic2D](DiscreteHarmonic2D/README.md) | One-shell bounds, polynomial-growth Liouville theorem, contact estimates | Oscillation estimate for the unrestricted planar theorem |
-| [DiscreteHarmonic3D](DiscreteHarmonic3D/README.md) | Slab identities, finite-cover classification, shift counting | Derive uniform filter cancellation from local sparsity |
+| [DiscreteHarmonic2D](DiscreteHarmonic2D/README.md) | The unrestricted planar theorem, with common sign densities, the diagonal sequence and the one-sided Liouville conclusion | No outstanding premises in the main theorem. The growth-chain supplement and the alternating-scale example remain partial. |
+| [DiscreteHarmonic3D](DiscreteHarmonic3D/README.md) | Local slab and interpolation theorems, finite-cover classification, and the geometry of limiting supports under explicit local hypotheses | Derive the uniform mixed-difference order from sparsity, including the outstanding support geometry. |
+
+The main two-dimensional results are [common_density and one_sided_liouville](DiscreteHarmonic2D/PlanarHarmonic/RealRadius.lean). Their proofs pass through [Packet.integrated and Packet.planar](DiscreteHarmonic2D/PlanarHarmonic/Assembly.lean). The local energy calculation is explained in [EnergyPlan.md](DiscreteHarmonic2D/EnergyPlan.md). No hypotheses from the supplementary random-walk references are required.
+
+In dimension three [limit_geometry](DiscreteHarmonic3D/Sparse3D/Rectifiable.lean) gives the strong tangent conclusion in relatively open inner windows. [FilterLift](DiscreteHarmonic3D/Sparse3D/FilterLift.lean) derives the covering theorem from the remaining uniform-order assertion. The [2D](DiscreteHarmonic2D/External.md) and [3D](DiscreteHarmonic3D/External.md) reference ledgers separate the literature inputs and the internal steps.
 
 Each directory is an independent Lake project. In either directory, run the following commands with Lean 4.32.1.
 

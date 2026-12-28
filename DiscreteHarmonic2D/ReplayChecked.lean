@@ -25,7 +25,7 @@ def main : IO Unit := do
         throw (IO.userError s!"Unexpected declaration {key} (unsafe {decl.isUnsafe}, partial {decl.isPartial}, axiom {decl.isAxiom})")
       pending := pending.insert key decl
   if pending.isEmpty then throw (IO.userError "No project declarations")
-  let goal := `PlanarHarmonic.polynomial_one_sided
+  let goal := `PlanarHarmonic.one_sided_liouville
   unless pending.contains goal do throw (IO.userError s!"Missing {goal}")
   IO.println s!"Replaying {pending.size} logical declarations from {modules} modules, excluding {helpers} generated helpers."
   let base ← importModules #[{module := `Mathlib}] {} 0

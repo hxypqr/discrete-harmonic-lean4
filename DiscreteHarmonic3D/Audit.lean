@@ -116,6 +116,107 @@ import Sparse3D
 #check Sparse3D.ShiftCount.consequences
 #print axioms Sparse3D.ShiftCount.consequences
 
+/- Added checks -/
+#print Sparse3D.ShiftCount.D
+#print Sparse3D.ShiftCount.UniformOrder
+#print Sparse3D.External.Extension
+#print Sparse3D.External.Wang
+#print Sparse3D.Slices.Coarea
+#print Sparse3D.Slices.Parametrization
+#print Sparse3D.Slices.Pure
+#print Sparse3D.Slices.Weak
+#print Sparse3D.Slices.TangentField
+#print Sparse3D.Slices.Ports
+#print Sparse3D.Slices.Escape
+#print Sparse3D.Slices.ApproxTangent
+#print Sparse3D.Slices.StrongTangent
+#print Sparse3D.FiniteArea.Approx
+#print Sparse3D.FiniteArea.InnerLimit
+#check Sparse3D.ShiftCount.interpolation
+#print axioms Sparse3D.ShiftCount.interpolation
+#check Sparse3D.ShiftCount.stencil
+#print axioms Sparse3D.ShiftCount.stencil
+#check Sparse3D.ShiftCount.weights
+#print axioms Sparse3D.ShiftCount.weights
+#check Sparse3D.ShiftCount.lift_chain
+#print axioms Sparse3D.ShiftCount.lift_chain
+#check Sparse3D.ShiftCount.cancels_of_mixed
+#print axioms Sparse3D.ShiftCount.cancels_of_mixed
+#check Sparse3D.ShiftCount.cancellation_of_order
+#print axioms Sparse3D.ShiftCount.cancellation_of_order
+#check Sparse3D.ShiftCount.inverse_of_order
+#print axioms Sparse3D.ShiftCount.inverse_of_order
+#check Sparse3D.ShiftCount.heavy_cover
+#print axioms Sparse3D.ShiftCount.heavy_cover
+#check Sparse3D.ShiftCount.narrow_power
+#print axioms Sparse3D.ShiftCount.narrow_power
+#check Sparse3D.ShiftCount.obstruction
+#print axioms Sparse3D.ShiftCount.obstruction
+#check Sparse3D.External.local_min
+#print axioms Sparse3D.External.local_min
+#check Sparse3D.External.local_lower
+#print axioms Sparse3D.External.local_lower
+#check Sparse3D.External.packing
+#print axioms Sparse3D.External.packing
+#check Sparse3D.FiniteArea.finite_area
+#print axioms Sparse3D.FiniteArea.finite_area
+#check Sparse3D.FiniteArea.InnerLimit.approx
+#print axioms Sparse3D.FiniteArea.InnerLimit.approx
+#check Sparse3D.FiniteArea.InnerLimit.finite
+#print axioms Sparse3D.FiniteArea.InnerLimit.finite
+#check Sparse3D.FiniteArea.finite_area_in
+#print axioms Sparse3D.FiniteArea.finite_area_in
+#check Sparse3D.Slices.finite_sections
+#print axioms Sparse3D.Slices.finite_sections
+#check Sparse3D.Slices.derivative
+#print axioms Sparse3D.Slices.derivative
+#check Sparse3D.Slices.fragment_null
+#print axioms Sparse3D.Slices.fragment_null
+#check Sparse3D.Slices.pure_null
+#print axioms Sparse3D.Slices.pure_null
+#check Sparse3D.Slices.continuum_null
+#print axioms Sparse3D.Slices.continuum_null
+#check Sparse3D.Slices.count_components
+#print axioms Sparse3D.Slices.count_components
+#check Sparse3D.Slices.covered
+#print axioms Sparse3D.Slices.covered
+#check Sparse3D.Slices.sliced_measure
+#print axioms Sparse3D.Slices.sliced_measure
+#check Sparse3D.Slices.small_cover
+#print axioms Sparse3D.Slices.small_cover
+#check Sparse3D.Slices.absolute
+#print axioms Sparse3D.Slices.absolute
+#check Sparse3D.Slices.reverse_slices
+#print axioms Sparse3D.Slices.reverse_slices
+#check Sparse3D.Slices.no_pure_part
+#print axioms Sparse3D.Slices.no_pure_part
+#check Sparse3D.Slices.strong_tangent
+#print axioms Sparse3D.Slices.strong_tangent
+#check Sparse3D.Slices.crossing
+#print axioms Sparse3D.Slices.crossing
+#check Sparse3D.Slices.uniform_area
+#print axioms Sparse3D.Slices.uniform_area
+#check Sparse3D.Slices.inner_null
+#print axioms Sparse3D.Slices.inner_null
+#check Sparse3D.Slices.inner_strong
+#print axioms Sparse3D.Slices.inner_strong
+
+/- Rectifiability and tangents -/
+#print Sparse3D.Slices.Rectifiable
+#print Sparse3D.Slices.Decomposition
+#print Sparse3D.Slices.Approximation
+#print Sparse3D.Slices.LowerArea
+#check Sparse3D.Slices.strong_littleO
+#print axioms Sparse3D.Slices.strong_littleO
+#check Sparse3D.Slices.ae_strong_tangent
+#print axioms Sparse3D.Slices.ae_strong_tangent
+#check Sparse3D.Slices.rect_of_null
+#print axioms Sparse3D.Slices.rect_of_null
+#check Sparse3D.Slices.lower_inner
+#print axioms Sparse3D.Slices.lower_inner
+#check Sparse3D.Slices.limit_geometry
+#print axioms Sparse3D.Slices.limit_geometry
+
 /- Inspect every logical declaration, including private and generated lemmas. -/
 set_option maxHeartbeats 0 in
 run_cmd do

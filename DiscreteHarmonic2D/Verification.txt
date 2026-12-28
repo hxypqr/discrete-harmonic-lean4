@@ -1,244 +1,992 @@
 Lean 4.32.1
 mathlib 520045ab14e26149ee970e2e617ca04b09bde5d6
-Cached dependency override used during local verification.
-Explicit theorem hypotheses are visible in the statements below.
+Cached dependency override used during local verification on 2026-12-28.
+The planar main theorem is unconditional. The growth supplement remains partial.
+See README.md and External.md.
 
-Build completed successfully (8679 jobs).
-Replaying 447 logical declarations from 24 modules, excluding 0 generated helpers.
-Kernel replay into mathlib succeeded, including PlanarHarmonic.polynomial_one_sided.
+lake --packages=.lake/local.json build
+✔ [8704/8707] Built PlanarHarmonic.Assembly (12s)
+✔ [8705/8707] Built PlanarHarmonic.RealRadius (11s)
+✔ [8706/8707] Built PlanarHarmonic (10s)
+Build completed successfully (8707 jobs).
 
-PlanarHarmonic.Harmonic.constant_of_bounded {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {M : ℝ}
-  (h : ∀ (x : PlanarHarmonic.Point), |u x| ≤ M) : PlanarHarmonic.Constant u
-'PlanarHarmonic.Harmonic.constant_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.energy_bound {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {h : PlanarHarmonic.Point}
-  (hh : h = PlanarHarmonic.e₁ ∨ h = PlanarHarmonic.e₂) {p M : ℝ} (hp : 0 ≤ p) (hsmall : 2 * p ≤ 1)
-  (hen : PlanarHarmonic.Envelope u p M) (k : ℕ) (x : PlanarHarmonic.Point) :
-  PlanarHarmonic.energy u h k x ≤ 4 * M ^ 2 * Real.exp (↑k * (2 * (2 * p) ^ 2)) * PlanarHarmonic.weight (2 * p) x
-'PlanarHarmonic.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.opposite {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {y : PlanarHarmonic.Point} {A : ℝ}
-  (ha : 0 < A) {r S : ℕ} (hr : 0 < r) (hs : 0 < S) (hy : PlanarHarmonic.rad y ≤ S * r)
-  (hplateau : ∀ (z : PlanarHarmonic.Point), PlanarHarmonic.rad z < 4 * r → A ≤ u (y + z))
-  (hzero : u 0 ≤ A / (8 * ↑S ^ 2)) : ∃ z, PlanarHarmonic.rad z ≤ 5 * (S * r) ∧ u z ≤ -(A / (8 * ↑S ^ 2))
-'PlanarHarmonic.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.low_slope_density (B : ℕ) (hb : 1 ≤ B) :
-  ∃ K L,
-    2 ≤ K ∧
-      1 ≤ L ∧
-        ∀ {u : PlanarHarmonic.Field} {a b M : ℝ} {n : ℕ},
-          PlanarHarmonic.Harmonic u →
-            0 < n →
-              0 < M →
-                PlanarHarmonic.NearPeak u (K * (L * n)) B M →
-                  |u 0| + |a| + |b| < M / (64 * ↑(B * K) ^ 2) →
-                    PlanarHarmonic.Both u a b (1 / ↑(10 * B * K * L) ^ 2) (10 * B * K * L * n)
-'PlanarHarmonic.low_slope_density' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.polynomial_density (d : ℕ) :
-  ∃ c,
-    0 < c ∧
-      ∀ (u : PlanarHarmonic.Field),
-        PlanarHarmonic.Harmonic u →
-          ¬PlanarHarmonic.Constant u → PlanarHarmonic.PolynomialGrowth u d → ∀ (a b : ℝ), PlanarHarmonic.Common u a b c
-'PlanarHarmonic.polynomial_density' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.polynomial_one_sided (d : ℕ) :
-  ∃ ε,
-    0 < ε ∧
-      ∀ (u : PlanarHarmonic.Field),
-        PlanarHarmonic.Harmonic u →
-          PlanarHarmonic.PolynomialGrowth u d →
-            (∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - ε) n fun x => 0 ≤ u x) → PlanarHarmonic.Constant u
-'PlanarHarmonic.polynomial_one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.alternating_rolle {a b k : ℕ} (f : ℕ → ℝ) (j : Fin (k + 1) → ℕ) (hmono : StrictMono j)
-  (hj : ∀ (i : Fin (k + 1)), a ≤ j i ∧ j i ≤ b) (hs : ∀ (i : Fin (k + 1)), 0 ≤ (-1) ^ (k + ↑i) * f (j i)) :
-  ∃ x, a ≤ x ∧ x + k ≤ b ∧ 0 ≤ PlanarHarmonic.diff k f x
-'PlanarHarmonic.alternating_rolle' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.alternating_endpoint {a k x : ℕ} {M : ℝ} (hm : 0 ≤ M) (f : ℕ → ℝ) (ha : a ≤ x) (hx : 0 < x)
-  (hd : ∀ (z : ℕ), a ≤ z → z + k ≤ x → PlanarHarmonic.diff k f z ≤ M) (j : ℕ → ℕ)
-  (hj : ∀ (i l : ℕ), i < l → l < k → j i < j l) (hl : ∀ i < k, a ≤ j i ∧ j i < x)
-  (hs : ∀ i < k, 0 ≤ (-1) ^ (k + i) * f (j i)) : f x ≤ M * Real.exp ↑x
-'PlanarHarmonic.alternating_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.common_shell {u : PlanarHarmonic.Field} {r : ℕ} (hr : 64 ≤ r)
-  (h : ↑(PlanarHarmonic.count r fun x => u x < 0) ≤ ↑r ^ 2 / 32) :
-  ∃ k, 1 ≤ k ∧ r ≤ 16 * k ∧ 4 * k ≤ r ∧ 5 * (PlanarHarmonic.exceptional u r k).card ≤ r
-'PlanarHarmonic.common_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.alternating_nodes {u : PlanarHarmonic.Field} {r k : ℕ} (hr : 64 ≤ r) (hk : 4 * k ≤ r)
-  (h : 5 * (PlanarHarmonic.exceptional u r k).card ≤ r) (a b : Bool) : PlanarHarmonic.Nodes u a b r k
-'PlanarHarmonic.alternating_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.shell_of_diagonal {C : ℝ} {r₀ : ℕ} (h : PlanarHarmonic.DiagonalEstimate C r₀) :
-  PlanarHarmonic.ShellBound C (max 64 r₀)
-'PlanarHarmonic.shell_of_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.planar_of_local {C d : ℝ} {r₀ B D : ℕ} (hC : 0 ≤ C) (hs : PlanarHarmonic.ShellBound C r₀)
-  (hd : PlanarHarmonic.Detection (2 * (C + 3)) d B D) (hb : 12 ≤ B) (hD : 1 ≤ D) (hd' : 0 < d) :
-  ∃ c,
-    0 < c ∧
-      ∀ (u : PlanarHarmonic.Field),
-        PlanarHarmonic.Harmonic u →
-          (¬PlanarHarmonic.Constant u →
-              (∀ (a b : ℝ),
-                  a ≤ b →
-                    c ≤
-                      Filter.limsup
-                        (fun n =>
-                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
-                        Filter.atTop) ∧
-                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
-            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
-              PlanarHarmonic.Constant u)
-'PlanarHarmonic.planar_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.row_step {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {t i : ℕ} (ht : 2 ≤ t) (hi : 1 ≤ i)
-  (m : ℕ) :
-  PlanarHarmonic.diff (m + 1) (PlanarHarmonic.row u t) i =
-    -4 * PlanarHarmonic.diff m (PlanarHarmonic.row u (t - 1)) i +
-        PlanarHarmonic.diff m (PlanarHarmonic.row u (t - 2)) i -
-      PlanarHarmonic.diff m (PlanarHarmonic.row u (t - 2)) (i - 1)
-'PlanarHarmonic.row_step' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.propagated_diff {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {r : ℕ} {L : ℝ}
-  (hl : ∀ (x : PlanarHarmonic.Point), PlanarHarmonic.rad x ≤ r → |u x| ≤ L) {t i : ℕ} (k : ℕ) (ht : t ≤ r + k)
-  (hi : k ≤ i) (hj : i + 2 * k ≤ t) : |PlanarHarmonic.diff k (PlanarHarmonic.row u t) i| ≤ 6 ^ k * L
-'PlanarHarmonic.propagated_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.right_half {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {r k : ℕ} (hr : 128 ≤ r)
-  (hk : 8 * k ≤ r) (h : 16 * (PlanarHarmonic.exceptional u r k).card ≤ r) {L : ℝ} (hl : 0 ≤ L)
-  (hin : ∀ (x : PlanarHarmonic.Point), PlanarHarmonic.rad x ≤ r → |u x| ≤ L) {i : ℕ} (hi : r + k ≤ 2 * i)
-  (hy : i + 2 * k ≤ r + k) : |PlanarHarmonic.row u (r + k) i| ≤ 6 ^ k * L * Real.exp (↑r + ↑k)
-'PlanarHarmonic.right_half' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.layer_bound {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {r k : ℕ} {L : ℝ} (hl : 0 ≤ L)
-  (hin : ∀ (x : PlanarHarmonic.Point), PlanarHarmonic.rad x ≤ r → |u x| ≤ L)
-  (top : ∀ (i : ℕ), 2 * k ≤ i → i + 2 * k ≤ r + k → |PlanarHarmonic.row u (r + k) i| ≤ PlanarHarmonic.topCost r k L)
-  {t i : ℕ} (ht : r ≤ t) (ht' : t ≤ r + k) (hi : 3 * k ≤ i) (hi' : i + 3 * k ≤ t) :
-  |PlanarHarmonic.row u t i| ≤ PlanarHarmonic.topCost r k L
-'PlanarHarmonic.layer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.single_shell {u : PlanarHarmonic.Field} {r : ℕ} (hu : PlanarHarmonic.Harmonic u) (hr : 128 ≤ r)
-  (hc : ↑(PlanarHarmonic.count r fun x => u x < 0) ≤ ↑r ^ 2 / 256) :
-  ∃ k,
-    1 ≤ k ∧
-      r ≤ 32 * k ∧
-        8 * k ≤ r ∧
-          ∀ (L : ℝ),
-            0 ≤ L →
-              (∀ (x : PlanarHarmonic.Point), PlanarHarmonic.rad x ≤ r → |u x| ≤ L) →
-                ∀ (x : PlanarHarmonic.Point), PlanarHarmonic.rad x ≤ r + k → |u x| ≤ Real.exp (67 * ↑k) * L
-'PlanarHarmonic.single_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.shell_closed : PlanarHarmonic.ShellBound 67 128
-'PlanarHarmonic.shell_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.sparse_threshold_type {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {a b : ℝ}
-  (hs : ¬PlanarHarmonic.Common u a b (1 / 4096)) : ∃ M, 0 < M ∧ PlanarHarmonic.Envelope u 140 M
-'PlanarHarmonic.sparse_threshold_type' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.planar_of_detection {d : ℝ} {B D : ℕ} (hd : PlanarHarmonic.Detection 140 d B D) (hb : 12 ≤ B)
-  (hD : 1 ≤ D) (hd' : 0 < d) :
-  ∃ c,
-    0 < c ∧
-      ∀ (u : PlanarHarmonic.Field),
-        PlanarHarmonic.Harmonic u →
-          (¬PlanarHarmonic.Constant u →
-              (∀ (a b : ℝ),
-                  a ≤ b →
-                    c ≤
-                      Filter.limsup
-                        (fun n =>
-                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
-                        Filter.atTop) ∧
-                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
-            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
-              PlanarHarmonic.Constant u)
-'PlanarHarmonic.planar_of_detection' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.Characters.ZeroAt.critical {A B S T x u y v : ℝ} (p : PlanarHarmonic.Characters.Tilt A B S T)
-  (z : PlanarHarmonic.Characters.ZeroAt A B S T x u y v) (hn : S ^ 2 + T ^ 2 ≠ 0) :
-  |A - B| ≤ 2 ∧ (PlanarHarmonic.Characters.jac A B S T x u y v = 0 ↔ |A - B| = 2)
-'PlanarHarmonic.Characters.ZeroAt.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.Characters.real_torus_jacobian {p q a b : ℝ}
-  (hr : Real.cosh p * Real.cos a + Real.cosh q * Real.cos b = 2)
-  (hi : Real.sinh p * Real.sin a + Real.sinh q * Real.sin b = 0) :
-  ((Real.cosh p + Real.cosh q) *
-        PlanarHarmonic.Characters.jac (Real.cosh p) (Real.cosh q) (Real.sinh p) (Real.sinh q) (Real.cos a) (Real.sin a)
-          (Real.cos b) (Real.sin b)) ^
-      2 =
-    (Real.sinh p ^ 2 + Real.sinh q ^ 2) ^ 2 * (4 - (Real.cosh p - Real.cosh q) ^ 2)
-'PlanarHarmonic.Characters.real_torus_jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.select_contact {v : PlanarHarmonic.Field} {p m : ℝ} {s : ℕ} (hp : 0 < p) (hm : 0 < m) (hs : 0 < s)
-  (hen : ∀ x ∈ PlanarHarmonic.square (512 * s), |v x| ≤ m * Real.exp (p * ↑(PlanarHarmonic.rad x)))
-  (h : ∃ x, PlanarHarmonic.rad x ≤ s ∧ m * Real.exp (p / 4 * ↑s) < |v x|) {c : PlanarHarmonic.Point}
-  (hc : c ∈ PlanarHarmonic.square (s / 64)) : ∃ y, PlanarHarmonic.Touch v s p c y ∧ PlanarHarmonic.InRange s c y
-'PlanarHarmonic.select_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.close_centers {v : PlanarHarmonic.Field} {p : ℝ} {s K L : ℕ} {c c' y y' : PlanarHarmonic.Point}
-  (hp : 0 < p) (hs : 0 < s) (hl : 0 < L) (hy : PlanarHarmonic.Touch v s p c y) (hy' : PlanarHarmonic.Touch v s p c' y')
-  (hw : PlanarHarmonic.Spreads v s p K L c y) (hne : PlanarHarmonic.rad (y' - y) ≤ 2 * L) :
-  PlanarHarmonic.rad (c' - c) ≤ K * L
-'PlanarHarmonic.close_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.area_transfer {v : PlanarHarmonic.Field} {p η : ℝ} {s K L : ℕ} {S : Finset PlanarHarmonic.Point}
-  {Y : PlanarHarmonic.Point → PlanarHarmonic.Point} (hp : 0 < p) (hs : 0 < s) (hl : 0 < L)
-  (h : ∀ c ∈ S, PlanarHarmonic.Touch v s p c (Y c) ∧ PlanarHarmonic.Spreads v s p K L c (Y c))
-  (hcount : ∀ c ∈ S, η * ↑L ^ 2 ≤ ↑(PlanarHarmonic.near v s L (Y c)).card) :
-  ↑S.card * η ≤ ↑(PlanarHarmonic.negatives v s).card * (2 * ↑K + 1) ^ 2
-'PlanarHarmonic.area_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.detection_of_contacts {η : ℝ} {K B : ℕ} (hη : 0 < η) (hB : 12 ≤ B)
-  (hlocal : PlanarHarmonic.ContactAlternative η K B) :
-  PlanarHarmonic.Detection 140 (η / ((2 * ↑K + 1) ^ 2 * 65536 ^ 2)) B 512
-'PlanarHarmonic.detection_of_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.planar_of_contacts {η : ℝ} {K B : ℕ} (hη : 0 < η) (hB : 12 ≤ B)
-  (hlocal : PlanarHarmonic.ContactAlternative η K B) :
-  ∃ c,
-    0 < c ∧
-      ∀ (u : PlanarHarmonic.Field),
-        PlanarHarmonic.Harmonic u →
-          (¬PlanarHarmonic.Constant u →
-              (∀ (a b : ℝ),
-                  a ≤ b →
-                    c ≤
-                      Filter.limsup
-                        (fun n =>
-                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
-                        Filter.atTop) ∧
-                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
-            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
-              PlanarHarmonic.Constant u)
-'PlanarHarmonic.planar_of_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.profile_bounds {v : PlanarHarmonic.Field} {s : ℕ} {p : ℝ} {c y : PlanarHarmonic.Point}
-  (h : PlanarHarmonic.Touch v s p c y) :
-  |PlanarHarmonic.profile v p s c y 0| = 1 ∧
-    ∀ (z : PlanarHarmonic.Point),
-      y + z ∈ PlanarHarmonic.square (512 * s) →
-        |PlanarHarmonic.profile v p s c y z| ≤ Real.exp (p / (32 * ↑s) * PlanarHarmonic.radiusSq z)
-'PlanarHarmonic.profile_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.profile_equation {v : PlanarHarmonic.Field} (hv : PlanarHarmonic.Harmonic v) (s : ℕ) (p : ℝ)
-  (c y z : PlanarHarmonic.Point) :
-  have g := PlanarHarmonic.profile v p s c y;
-  have q := PlanarHarmonic.slope p s c y;
-  Real.exp (q PlanarHarmonic.e₁) * g (z + PlanarHarmonic.e₁) +
-          Real.exp (-q PlanarHarmonic.e₁) * g (z - PlanarHarmonic.e₁) +
-        Real.exp (q PlanarHarmonic.e₂) * g (z + PlanarHarmonic.e₂) +
-      Real.exp (-q PlanarHarmonic.e₂) * g (z - PlanarHarmonic.e₂) =
-    4 * g z
-'PlanarHarmonic.profile_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.spreads_of_profile {v : PlanarHarmonic.Field} {s K L : ℕ} {p : ℝ} {c y : PlanarHarmonic.Point}
-  (hp : 0 < p) (hs : 0 < s) (hy : PlanarHarmonic.Touch v s p c y)
-  (h :
-    ∀ (a b : Bool),
-      ∃ z,
-        y + z ∈ PlanarHarmonic.square (512 * s) ∧
-          PlanarHarmonic.beyond L a z.1 ∧
-            PlanarHarmonic.beyond L b z.2 ∧
-              PlanarHarmonic.radiusSq z ≤ ↑K * ↑L ^ 2 ∧
-                Real.exp (-(p / (32 * ↑s) * (↑K * ↑L ^ 2))) ≤ |PlanarHarmonic.profile v p s c y z|) :
-  PlanarHarmonic.Spreads v s p (2 * K) L c y
-'PlanarHarmonic.spreads_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.contacts_of_oscillation {η : ℝ} {K B : ℕ} (ho : PlanarHarmonic.Oscillation η K B) :
-  PlanarHarmonic.ContactAlternative η (2 * K) B
-'PlanarHarmonic.contacts_of_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
-PlanarHarmonic.planar_of_oscillation {η : ℝ} {K B : ℕ} (hη : 0 < η) (hB : 12 ≤ B)
-  (ho : PlanarHarmonic.Oscillation η K B) :
-  ∃ c,
-    0 < c ∧
-      ∀ (u : PlanarHarmonic.Field),
-        PlanarHarmonic.Harmonic u →
-          (¬PlanarHarmonic.Constant u →
-              (∀ (a b : ℝ),
-                  a ≤ b →
-                    c ≤
-                      Filter.limsup
-                        (fun n =>
-                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
-                        Filter.atTop) ∧
-                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
-            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
-              PlanarHarmonic.Constant u)
-'PlanarHarmonic.planar_of_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked axiom dependencies of all 447 logical declarations. Union = [Quot.sound, Classical.choice, propext]
+lake --packages=.lake/local.json env lean --run ReplayChecked.lean
+Generated recursion helper PlanarHarmonic.RandomWalk.killed._unsafe_rec
+Generated recursion helper PlanarHarmonic.RandomWalk.transition._unsafe_rec
+Replaying 1004 logical declarations from 52 modules, excluding 2 generated helpers.
+Kernel replay into mathlib succeeded, including PlanarHarmonic.one_sided_liouville.
+
+lake --packages=.lake/local.json env lean Audit.lean
+PlanarHarmonic.Harmonic.constant_of_bounded {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {M : ℝ}
+  (h : ∀ (x : PlanarHarmonic.Point), |u x| ≤ M) : PlanarHarmonic.Constant u
+'PlanarHarmonic.Harmonic.constant_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.energy_bound {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {h : PlanarHarmonic.Point}
+  (hh : h = PlanarHarmonic.e₁ ∨ h = PlanarHarmonic.e₂) {p M : ℝ} (hp : 0 ≤ p) (hsmall : 2 * p ≤ 1)
+  (hen : PlanarHarmonic.Envelope u p M) (k : ℕ) (x : PlanarHarmonic.Point) :
+  PlanarHarmonic.energy u h k x ≤ 4 * M ^ 2 * Real.exp (↑k * (2 * (2 * p) ^ 2)) * PlanarHarmonic.weight (2 * p) x
+'PlanarHarmonic.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.opposite {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {y : PlanarHarmonic.Point} {A : ℝ}
+  (ha : 0 < A) {r S : ℕ} (hr : 0 < r) (hs : 0 < S) (hy : PlanarHarmonic.rad y ≤ S * r)
+  (hplateau : ∀ (z : PlanarHarmonic.Point), PlanarHarmonic.rad z < 4 * r → A ≤ u (y + z))
+  (hzero : u 0 ≤ A / (8 * ↑S ^ 2)) : ∃ z, PlanarHarmonic.rad z ≤ 5 * (S * r) ∧ u z ≤ -(A / (8 * ↑S ^ 2))
+'PlanarHarmonic.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.low_slope_density (B : ℕ) (hb : 1 ≤ B) :
+  ∃ K L,
+    2 ≤ K ∧
+      1 ≤ L ∧
+        ∀ {u : PlanarHarmonic.Field} {a b M : ℝ} {n : ℕ},
+          PlanarHarmonic.Harmonic u →
+            0 < n →
+              0 < M →
+                PlanarHarmonic.NearPeak u (K * (L * n)) B M →
+                  |u 0| + |a| + |b| < M / (64 * ↑(B * K) ^ 2) →
+                    PlanarHarmonic.Both u a b (1 / ↑(10 * B * K * L) ^ 2) (10 * B * K * L * n)
+'PlanarHarmonic.low_slope_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.polynomial_density (d : ℕ) :
+  ∃ c,
+    0 < c ∧
+      ∀ (u : PlanarHarmonic.Field),
+        PlanarHarmonic.Harmonic u →
+          ¬PlanarHarmonic.Constant u → PlanarHarmonic.PolynomialGrowth u d → ∀ (a b : ℝ), PlanarHarmonic.Common u a b c
+'PlanarHarmonic.polynomial_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.polynomial_one_sided (d : ℕ) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (u : PlanarHarmonic.Field),
+        PlanarHarmonic.Harmonic u →
+          PlanarHarmonic.PolynomialGrowth u d →
+            (∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - ε) n fun x => 0 ≤ u x) → PlanarHarmonic.Constant u
+'PlanarHarmonic.polynomial_one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.alternating_rolle {a b k : ℕ} (f : ℕ → ℝ) (j : Fin (k + 1) → ℕ) (hmono : StrictMono j)
+  (hj : ∀ (i : Fin (k + 1)), a ≤ j i ∧ j i ≤ b) (hs : ∀ (i : Fin (k + 1)), 0 ≤ (-1) ^ (k + ↑i) * f (j i)) :
+  ∃ x, a ≤ x ∧ x + k ≤ b ∧ 0 ≤ PlanarHarmonic.diff k f x
+'PlanarHarmonic.alternating_rolle' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.alternating_endpoint {a k x : ℕ} {M : ℝ} (hm : 0 ≤ M) (f : ℕ → ℝ) (ha : a ≤ x) (hx : 0 < x)
+  (hd : ∀ (z : ℕ), a ≤ z → z + k ≤ x → PlanarHarmonic.diff k f z ≤ M) (j : ℕ → ℕ)
+  (hj : ∀ (i l : ℕ), i < l → l < k → j i < j l) (hl : ∀ i < k, a ≤ j i ∧ j i < x)
+  (hs : ∀ i < k, 0 ≤ (-1) ^ (k + i) * f (j i)) : f x ≤ M * Real.exp ↑x
+'PlanarHarmonic.alternating_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.common_shell {u : PlanarHarmonic.Field} {r : ℕ} (hr : 64 ≤ r)
+  (h : ↑(PlanarHarmonic.count r fun x => u x < 0) ≤ ↑r ^ 2 / 32) :
+  ∃ k, 1 ≤ k ∧ r ≤ 16 * k ∧ 4 * k ≤ r ∧ 5 * (PlanarHarmonic.exceptional u r k).card ≤ r
+'PlanarHarmonic.common_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.alternating_nodes {u : PlanarHarmonic.Field} {r k : ℕ} (hr : 64 ≤ r) (hk : 4 * k ≤ r)
+  (h : 5 * (PlanarHarmonic.exceptional u r k).card ≤ r) (a b : Bool) : PlanarHarmonic.Nodes u a b r k
+'PlanarHarmonic.alternating_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.shell_of_diagonal {C : ℝ} {r₀ : ℕ} (h : PlanarHarmonic.DiagonalEstimate C r₀) :
+  PlanarHarmonic.ShellBound C (max 64 r₀)
+'PlanarHarmonic.shell_of_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.planar_of_local {C d : ℝ} {r₀ B D : ℕ} (hC : 0 ≤ C) (hs : PlanarHarmonic.ShellBound C r₀)
+  (hd : PlanarHarmonic.Detection (2 * (C + 3)) d B D) (hb : 12 ≤ B) (hD : 1 ≤ D) (hd' : 0 < d) :
+  ∃ c,
+    0 < c ∧
+      ∀ (u : PlanarHarmonic.Field),
+        PlanarHarmonic.Harmonic u →
+          (¬PlanarHarmonic.Constant u →
+              (∀ (a b : ℝ),
+                  a ≤ b →
+                    c ≤
+                      Filter.limsup
+                        (fun n =>
+                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
+                        Filter.atTop) ∧
+                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
+            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
+              PlanarHarmonic.Constant u)
+'PlanarHarmonic.planar_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.row_step {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {t i : ℕ} (ht : 2 ≤ t) (hi : 1 ≤ i)
+  (m : ℕ) :
+  PlanarHarmonic.diff (m + 1) (PlanarHarmonic.row u t) i =
+    -4 * PlanarHarmonic.diff m (PlanarHarmonic.row u (t - 1)) i +
+        PlanarHarmonic.diff m (PlanarHarmonic.row u (t - 2)) i -
+      PlanarHarmonic.diff m (PlanarHarmonic.row u (t - 2)) (i - 1)
+'PlanarHarmonic.row_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.propagated_diff {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {r : ℕ} {L : ℝ}
+  (hl : ∀ (x : PlanarHarmonic.Point), PlanarHarmonic.rad x ≤ r → |u x| ≤ L) {t i : ℕ} (k : ℕ) (ht : t ≤ r + k)
+  (hi : k ≤ i) (hj : i + 2 * k ≤ t) : |PlanarHarmonic.diff k (PlanarHarmonic.row u t) i| ≤ 6 ^ k * L
+'PlanarHarmonic.propagated_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.right_half {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {r k : ℕ} (hr : 128 ≤ r)
+  (hk : 8 * k ≤ r) (h : 16 * (PlanarHarmonic.exceptional u r k).card ≤ r) {L : ℝ} (hl : 0 ≤ L)
+  (hin : ∀ (x : PlanarHarmonic.Point), PlanarHarmonic.rad x ≤ r → |u x| ≤ L) {i : ℕ} (hi : r + k ≤ 2 * i)
+  (hy : i + 2 * k ≤ r + k) : |PlanarHarmonic.row u (r + k) i| ≤ 6 ^ k * L * Real.exp (↑r + ↑k)
+'PlanarHarmonic.right_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.layer_bound {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {r k : ℕ} {L : ℝ} (hl : 0 ≤ L)
+  (hin : ∀ (x : PlanarHarmonic.Point), PlanarHarmonic.rad x ≤ r → |u x| ≤ L)
+  (top : ∀ (i : ℕ), 2 * k ≤ i → i + 2 * k ≤ r + k → |PlanarHarmonic.row u (r + k) i| ≤ PlanarHarmonic.topCost r k L)
+  {t i : ℕ} (ht : r ≤ t) (ht' : t ≤ r + k) (hi : 3 * k ≤ i) (hi' : i + 3 * k ≤ t) :
+  |PlanarHarmonic.row u t i| ≤ PlanarHarmonic.topCost r k L
+'PlanarHarmonic.layer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.single_shell {u : PlanarHarmonic.Field} {r : ℕ} (hu : PlanarHarmonic.Harmonic u) (hr : 128 ≤ r)
+  (hc : ↑(PlanarHarmonic.count r fun x => u x < 0) ≤ ↑r ^ 2 / 256) :
+  ∃ k,
+    1 ≤ k ∧
+      r ≤ 32 * k ∧
+        8 * k ≤ r ∧
+          ∀ (L : ℝ),
+            0 ≤ L →
+              (∀ (x : PlanarHarmonic.Point), PlanarHarmonic.rad x ≤ r → |u x| ≤ L) →
+                ∀ (x : PlanarHarmonic.Point), PlanarHarmonic.rad x ≤ r + k → |u x| ≤ Real.exp (67 * ↑k) * L
+'PlanarHarmonic.single_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.shell_closed : PlanarHarmonic.ShellBound 67 128
+'PlanarHarmonic.shell_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.sparse_threshold_type {u : PlanarHarmonic.Field} (hu : PlanarHarmonic.Harmonic u) {a b : ℝ}
+  (hs : ¬PlanarHarmonic.Common u a b (1 / 4096)) : ∃ M, 0 < M ∧ PlanarHarmonic.Envelope u 140 M
+'PlanarHarmonic.sparse_threshold_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.planar_of_detection {d : ℝ} {B D : ℕ} (hd : PlanarHarmonic.Detection 140 d B D) (hb : 12 ≤ B)
+  (hD : 1 ≤ D) (hd' : 0 < d) :
+  ∃ c,
+    0 < c ∧
+      ∀ (u : PlanarHarmonic.Field),
+        PlanarHarmonic.Harmonic u →
+          (¬PlanarHarmonic.Constant u →
+              (∀ (a b : ℝ),
+                  a ≤ b →
+                    c ≤
+                      Filter.limsup
+                        (fun n =>
+                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
+                        Filter.atTop) ∧
+                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
+            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
+              PlanarHarmonic.Constant u)
+'PlanarHarmonic.planar_of_detection' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Characters.ZeroAt.critical {A B S T x u y v : ℝ} (p : PlanarHarmonic.Characters.Tilt A B S T)
+  (z : PlanarHarmonic.Characters.ZeroAt A B S T x u y v) (hn : S ^ 2 + T ^ 2 ≠ 0) :
+  |A - B| ≤ 2 ∧ (PlanarHarmonic.Characters.jac A B S T x u y v = 0 ↔ |A - B| = 2)
+'PlanarHarmonic.Characters.ZeroAt.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Characters.real_torus_jacobian {p q a b : ℝ}
+  (hr : Real.cosh p * Real.cos a + Real.cosh q * Real.cos b = 2)
+  (hi : Real.sinh p * Real.sin a + Real.sinh q * Real.sin b = 0) :
+  ((Real.cosh p + Real.cosh q) *
+        PlanarHarmonic.Characters.jac (Real.cosh p) (Real.cosh q) (Real.sinh p) (Real.sinh q) (Real.cos a) (Real.sin a)
+          (Real.cos b) (Real.sin b)) ^
+      2 =
+    (Real.sinh p ^ 2 + Real.sinh q ^ 2) ^ 2 * (4 - (Real.cosh p - Real.cosh q) ^ 2)
+'PlanarHarmonic.Characters.real_torus_jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.select_contact {v : PlanarHarmonic.Field} {p m : ℝ} {s : ℕ} (hp : 0 < p) (hm : 0 < m) (hs : 0 < s)
+  (hen : ∀ x ∈ PlanarHarmonic.square (512 * s), |v x| ≤ m * Real.exp (p * ↑(PlanarHarmonic.rad x)))
+  (h : ∃ x, PlanarHarmonic.rad x ≤ s ∧ m * Real.exp (p / 4 * ↑s) < |v x|) {c : PlanarHarmonic.Point}
+  (hc : c ∈ PlanarHarmonic.square (s / 64)) : ∃ y, PlanarHarmonic.Touch v s p c y ∧ PlanarHarmonic.InRange s c y
+'PlanarHarmonic.select_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.close_centers {v : PlanarHarmonic.Field} {p : ℝ} {s K L : ℕ} {c c' y y' : PlanarHarmonic.Point}
+  (hp : 0 < p) (hs : 0 < s) (hl : 0 < L) (hy : PlanarHarmonic.Touch v s p c y) (hy' : PlanarHarmonic.Touch v s p c' y')
+  (hw : PlanarHarmonic.Spreads v s p K L c y) (hne : PlanarHarmonic.rad (y' - y) ≤ 2 * L) :
+  PlanarHarmonic.rad (c' - c) ≤ K * L
+'PlanarHarmonic.close_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.area_transfer {v : PlanarHarmonic.Field} {p η : ℝ} {s K L : ℕ} {S : Finset PlanarHarmonic.Point}
+  {Y : PlanarHarmonic.Point → PlanarHarmonic.Point} (hp : 0 < p) (hs : 0 < s) (hl : 0 < L)
+  (h : ∀ c ∈ S, PlanarHarmonic.Touch v s p c (Y c) ∧ PlanarHarmonic.Spreads v s p K L c (Y c))
+  (hcount : ∀ c ∈ S, η * ↑L ^ 2 ≤ ↑(PlanarHarmonic.near v s L (Y c)).card) :
+  ↑S.card * η ≤ ↑(PlanarHarmonic.negatives v s).card * (2 * ↑K + 1) ^ 2
+'PlanarHarmonic.area_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.detection_of_contacts {η : ℝ} {K B : ℕ} (hη : 0 < η) (hB : 12 ≤ B)
+  (hlocal : PlanarHarmonic.ContactAlternative η K B) :
+  PlanarHarmonic.Detection 140 (η / ((2 * ↑K + 1) ^ 2 * 65536 ^ 2)) B 512
+'PlanarHarmonic.detection_of_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.planar_of_contacts {η : ℝ} {K B : ℕ} (hη : 0 < η) (hB : 12 ≤ B)
+  (hlocal : PlanarHarmonic.ContactAlternative η K B) :
+  ∃ c,
+    0 < c ∧
+      ∀ (u : PlanarHarmonic.Field),
+        PlanarHarmonic.Harmonic u →
+          (¬PlanarHarmonic.Constant u →
+              (∀ (a b : ℝ),
+                  a ≤ b →
+                    c ≤
+                      Filter.limsup
+                        (fun n =>
+                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
+                        Filter.atTop) ∧
+                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
+            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
+              PlanarHarmonic.Constant u)
+'PlanarHarmonic.planar_of_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.profile_bounds {v : PlanarHarmonic.Field} {s : ℕ} {p : ℝ} {c y : PlanarHarmonic.Point}
+  (h : PlanarHarmonic.Touch v s p c y) :
+  |PlanarHarmonic.profile v p s c y 0| = 1 ∧
+    ∀ (z : PlanarHarmonic.Point),
+      y + z ∈ PlanarHarmonic.square (512 * s) →
+        |PlanarHarmonic.profile v p s c y z| ≤ Real.exp (p / (32 * ↑s) * PlanarHarmonic.radiusSq z)
+'PlanarHarmonic.profile_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.profile_equation {v : PlanarHarmonic.Field} (hv : PlanarHarmonic.Harmonic v) (s : ℕ) (p : ℝ)
+  (c y z : PlanarHarmonic.Point) :
+  have g := PlanarHarmonic.profile v p s c y;
+  have q := PlanarHarmonic.slope p s c y;
+  Real.exp (q PlanarHarmonic.e₁) * g (z + PlanarHarmonic.e₁) +
+          Real.exp (-q PlanarHarmonic.e₁) * g (z - PlanarHarmonic.e₁) +
+        Real.exp (q PlanarHarmonic.e₂) * g (z + PlanarHarmonic.e₂) +
+      Real.exp (-q PlanarHarmonic.e₂) * g (z - PlanarHarmonic.e₂) =
+    4 * g z
+'PlanarHarmonic.profile_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.spreads_of_profile {v : PlanarHarmonic.Field} {s K L : ℕ} {p : ℝ} {c y : PlanarHarmonic.Point}
+  (hp : 0 < p) (hs : 0 < s) (hy : PlanarHarmonic.Touch v s p c y)
+  (h :
+    ∀ (a b : Bool),
+      ∃ z,
+        y + z ∈ PlanarHarmonic.square (512 * s) ∧
+          PlanarHarmonic.beyond L a z.1 ∧
+            PlanarHarmonic.beyond L b z.2 ∧
+              PlanarHarmonic.radiusSq z ≤ ↑K * ↑L ^ 2 ∧
+                Real.exp (-(p / (32 * ↑s) * (↑K * ↑L ^ 2))) ≤ |PlanarHarmonic.profile v p s c y z|) :
+  PlanarHarmonic.Spreads v s p (2 * K) L c y
+'PlanarHarmonic.spreads_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.contacts_of_oscillation {η : ℝ} {K B : ℕ} (ho : PlanarHarmonic.Oscillation η K B) :
+  PlanarHarmonic.ContactAlternative η (2 * K) B
+'PlanarHarmonic.contacts_of_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.planar_of_oscillation {η : ℝ} {K B : ℕ} (hη : 0 < η) (hB : 12 ≤ B)
+  (ho : PlanarHarmonic.Oscillation η K B) :
+  ∃ c,
+    0 < c ∧
+      ∀ (u : PlanarHarmonic.Field),
+        PlanarHarmonic.Harmonic u →
+          (¬PlanarHarmonic.Constant u →
+              (∀ (a b : ℝ),
+                  a ≤ b →
+                    c ≤
+                      Filter.limsup
+                        (fun n =>
+                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
+                        Filter.atTop) ∧
+                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
+            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
+              PlanarHarmonic.Constant u)
+'PlanarHarmonic.planar_of_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PlanarHarmonic.localNeg : PlanarHarmonic.Field → ℕ → Finset PlanarHarmonic.Point :=
+fun g s => {x ∈ PlanarHarmonic.diamond s | g x < 0}
+def PlanarHarmonic.Oscillation : ℝ → ℕ → ℕ → Prop :=
+fun η K B =>
+  ∀ (p : ℝ) (s : ℕ),
+    0 < s →
+      0 < p →
+        p ≤ 140 →
+          ↑B ≤ p * ↑s →
+            ∃ L,
+              0 < L ∧
+                L ≤ s ∧
+                  ∀ (q g : PlanarHarmonic.Field),
+                    (∀ (x y : PlanarHarmonic.Point), q (x + y) = q x + q y) →
+                      p / 256 ≤ |q PlanarHarmonic.e₁| + |q PlanarHarmonic.e₂| →
+                        |q PlanarHarmonic.e₁| + |q PlanarHarmonic.e₂| ≤ 8 * p →
+                          PlanarHarmonic.Tilted q g →
+                            |g 0| = 1 →
+                              (∀ z ∈ PlanarHarmonic.square s,
+                                  |g z| ≤ Real.exp (p / (32 * ↑s) * PlanarHarmonic.radiusSq z)) →
+                                η * ↑s ^ 2 ≤ ↑(PlanarHarmonic.localNeg g s).card ∨
+                                  η * ↑L ^ 2 ≤ ↑(PlanarHarmonic.localNeg g L).card ∧
+                                    ∀ (a b : Bool),
+                                      ∃ z ∈ PlanarHarmonic.square s,
+                                        PlanarHarmonic.beyond L a z.1 ∧
+                                          PlanarHarmonic.beyond L b z.2 ∧
+                                            PlanarHarmonic.radiusSq z ≤ ↑K * ↑L ^ 2 ∧
+                                              Real.exp (-(p / (32 * ↑s) * (↑K * ↑L ^ 2))) ≤ |g z|
+def PlanarHarmonic.Critical.edge : ℝ → ℝ :=
+fun b => Real.arcosh (2 + Real.cosh b)
+structure PlanarHarmonic.Characters.ZeroAt (A B S T x u y v : ℝ) : Prop
+number of parameters: 8
+fields:
+  PlanarHarmonic.Characters.ZeroAt.circle₁ : x ^ 2 + u ^ 2 = 1
+  PlanarHarmonic.Characters.ZeroAt.circle₂ : y ^ 2 + v ^ 2 = 1
+  PlanarHarmonic.Characters.ZeroAt.re : A * x + B * y = 2
+  PlanarHarmonic.Characters.ZeroAt.im : S * u + T * v = 0
+constructor:
+  PlanarHarmonic.Characters.ZeroAt.mk {A B S T x u y v : ℝ} (circle₁ : x ^ 2 + u ^ 2 = 1) (circle₂ : y ^ 2 + v ^ 2 = 1)
+    (re : A * x + B * y = 2) (im : S * u + T * v = 0) : PlanarHarmonic.Characters.ZeroAt A B S T x u y v
+def PlanarHarmonic.Critical.Equation : ℝ → ℝ → PlanarHarmonic.Field → Prop :=
+fun u b g =>
+  ∀ (i j : ℤ),
+    Real.exp u * g (i + 1, j) + Real.exp (-u) * g (i - 1, j) + Real.exp b * g (i, j + 1) +
+        Real.exp (-b) * g (i, j - 1) =
+      4 * g (i, j)
+def PlanarHarmonic.Critical.Regular : ℝ → ℝ → ℝ → Prop :=
+fun ε u b => |u| + ε < PlanarHarmonic.Critical.edge b ∧ |b| + ε < PlanarHarmonic.Critical.edge u
+def PlanarHarmonic.Critical.Envelope : ℝ → ℕ → PlanarHarmonic.Field → Prop :=
+fun p s g => |g 0| = 1 ∧ ∀ z ∈ PlanarHarmonic.square s, |g z| ≤ Real.exp (p / (32 * ↑s) * PlanarHarmonic.radiusSq z)
+def PlanarHarmonic.Packet.Frozen : PlanarHarmonic.Field → ℝ → ℝ → ℕ → Prop :=
+fun g u b L =>
+  ∃ θ ψ A φ,
+    PlanarHarmonic.Characters.ZeroAt (Real.cosh u) (Real.cosh b) (Real.sinh u) (Real.sinh b) (Real.cos θ) (Real.sin θ)
+        (Real.cos ψ) (Real.sin ψ) ∧
+      ∀ z ∈ PlanarHarmonic.square (14 * L), |g z - A * Real.cos (φ + ↑z.1 * θ + ↑z.2 * ψ)| ≤ 1 / 100
+def PlanarHarmonic.Packet.FrozenEstimate : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ A B,
+      ∀ (p : ℝ) (s : ℕ),
+        0 < s →
+          0 < p →
+            p ≤ 140 →
+              ↑B ≤ p * ↑s →
+                ∃ L,
+                  0 < L ∧
+                    14 * L ≤ s ∧
+                      ↑s ≤ ↑A * p * ↑L ^ 2 ∧
+                        ∀ (u b : ℝ) (g : PlanarHarmonic.Field),
+                          p / 256 ≤ |u| + |b| →
+                            |u| + |b| ≤ 8 * p →
+                              PlanarHarmonic.Critical.Regular ε u b →
+                                PlanarHarmonic.Critical.Equation u b g →
+                                  PlanarHarmonic.Critical.Envelope p s g → PlanarHarmonic.Packet.Frozen g u b L
+def PlanarHarmonic.RandomWalk.mean : PlanarHarmonic.Field → PlanarHarmonic.Point → ℝ :=
+fun f x =>
+  (f (x + PlanarHarmonic.e₁) + f (x - PlanarHarmonic.e₁) + f (x + PlanarHarmonic.e₂) + f (x - PlanarHarmonic.e₂)) / 4
+def PlanarHarmonic.RandomWalk.transition : ℕ → PlanarHarmonic.Field :=
+fun x => Nat.brecOn x PlanarHarmonic.RandomWalk.transition._f
+def PlanarHarmonic.RandomWalk.killed : Finset PlanarHarmonic.Point → PlanarHarmonic.Field → ℕ → PlanarHarmonic.Field :=
+fun D f x => Nat.brecOn x (PlanarHarmonic.RandomWalk.killed._f D f)
+def PlanarHarmonic.RandomWalk.green : Finset PlanarHarmonic.Point → PlanarHarmonic.Point → PlanarHarmonic.Point → ℝ :=
+fun D x y => ∑' (n : ℕ), PlanarHarmonic.RandomWalk.killed D (fun v => if v ∈ D ∧ v = y then 1 else 0) n x
+def PlanarHarmonic.RandomWalk.exitLaw : Finset PlanarHarmonic.Point → PlanarHarmonic.Point → PlanarHarmonic.Point → ℝ :=
+fun D x z => ∑' (n : ℕ), PlanarHarmonic.RandomWalk.killed D (fun v => if v ∉ D ∧ v = z then 1 else 0) n x
+def PlanarHarmonic.RandomWalk.scaled : ℕ → PlanarHarmonic.Point → ℝ × ℝ :=
+fun n x => (↑x.1 / ↑n, ↑x.2 / ↑n)
+def PlanarHarmonic.RandomWalk.thick : ℕ → Set (ℝ × ℝ) → PlanarHarmonic.Point → Prop :=
+fun n U x => ∃ y, PlanarHarmonic.RandomWalk.scaled n y ∈ U ∧ PlanarHarmonic.rad (x - y) ≤ 1
+def PlanarHarmonic.RandomWalk.partialPotential : PlanarHarmonic.Point → ℕ → ℝ :=
+fun z N => ∑ n ∈ Finset.range N, (PlanarHarmonic.RandomWalk.transition n 0 - PlanarHarmonic.RandomWalk.transition n z)
+def PlanarHarmonic.RandomWalk.potential : PlanarHarmonic.Point → ℝ :=
+fun z => Filter.atTop.limUnder (PlanarHarmonic.RandomWalk.partialPotential z)
+def PlanarHarmonic.RandomWalk.PotentialAsymptotic : Prop :=
+(∀ (z : PlanarHarmonic.Point),
+    Filter.Tendsto (PlanarHarmonic.RandomWalk.partialPotential z) Filter.atTop
+      (nhds (PlanarHarmonic.RandomWalk.potential z))) ∧
+  ∃ C R,
+    0 < C ∧
+      0 < R ∧
+        ∀ (z : PlanarHarmonic.Point),
+          R ≤ PlanarHarmonic.RandomWalk.euclidean z →
+            |PlanarHarmonic.RandomWalk.potential z -
+                  (2 / Real.pi * Real.log (PlanarHarmonic.RandomWalk.euclidean z) +
+                    (2 * Real.eulerMascheroniConstant + Real.log 8) / Real.pi)| ≤
+              C / PlanarHarmonic.RandomWalk.euclidean z ^ 2
+def PlanarHarmonic.RandomWalk.KilledGreen : Prop :=
+∀ (D : Finset PlanarHarmonic.Point) (x y : PlanarHarmonic.Point),
+  PlanarHarmonic.RandomWalk.green D x y =
+    ∑' (z : PlanarHarmonic.Point),
+        PlanarHarmonic.RandomWalk.exitLaw D x z * PlanarHarmonic.RandomWalk.potential (z - y) -
+      PlanarHarmonic.RandomWalk.potential (x - y)
+def PlanarHarmonic.RandomWalk.Harnack : Prop :=
+∀ (U K : Set (ℝ × ℝ)),
+  IsOpen U →
+    IsConnected U →
+      IsCompact K →
+        K ⊆ U →
+          ∃ C N,
+            0 < C ∧
+              0 < N ∧
+                ∀ n ≥ N,
+                  ∀ (f : PlanarHarmonic.Field),
+                    (∀ (z : PlanarHarmonic.Point), PlanarHarmonic.RandomWalk.thick n U z → 0 ≤ f z) →
+                      (∀ (z : PlanarHarmonic.Point),
+                          PlanarHarmonic.RandomWalk.scaled n z ∈ U → PlanarHarmonic.RandomWalk.mean f z = f z) →
+                        ∀ (x y : PlanarHarmonic.Point),
+                          PlanarHarmonic.RandomWalk.scaled n x ∈ K →
+                            PlanarHarmonic.RandomWalk.scaled n y ∈ K → f x ≤ C * f y
+PlanarHarmonic.Critical.Mix.energy_le {δ M : ℝ} {x y z : PlanarHarmonic.Critical.Rows}
+  (H : PlanarHarmonic.Critical.Mix δ x y z) (hδ : 0 < δ) (n : ℕ) (i j : ℤ)
+  (hx : ∀ (k : ℤ), (k - j).natAbs ≤ 1 → PlanarHarmonic.Critical.energy δ n x i k ≤ M)
+  (hy : PlanarHarmonic.Critical.energy δ n y i j ≤ M) : PlanarHarmonic.Critical.energy δ (n + 1) z (i + 1) j ≤ M
+'PlanarHarmonic.Critical.Mix.energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Critical.Chain.smooth_iterate {δ M : ℝ} {x y : PlanarHarmonic.Critical.Rows}
+  (H : PlanarHarmonic.Critical.Chain δ x y) {i j : ℤ} {N : ℕ} {ε : ℝ} (hε : 0 < ε) (hN : 4 ≤ δ * ↑N * ε ^ 2) (l r : ℕ)
+  (hb : PlanarHarmonic.Critical.Box x y i j (r + l * (N + 1)) M) :
+  PlanarHarmonic.Critical.Box (PlanarHarmonic.Critical.step^[l] x) (PlanarHarmonic.Critical.step^[l] y) (i + ↑(l * N)) j
+    r (ε ^ l * M)
+'PlanarHarmonic.Critical.Chain.smooth_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Critical.count_row {x g : PlanarHarmonic.Critical.Rows} (ha : PlanarHarmonic.Critical.Alternates g x)
+  {n : ℕ} (hn : 0 < n) {i j : ℤ} (hj : j.natAbs ≤ 2 * n) (hw : 1 / 4 ≤ |x i j|)
+  (hd : ∀ (k : ℤ), k.natAbs ≤ 6 * n → |PlanarHarmonic.Critical.step^[n] x i k| ≤ Real.exp (-9 * ↑n)) :
+  n ≤ (PlanarHarmonic.Critical.bad g n i).card
+'PlanarHarmonic.Critical.count_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Critical.count_family {δ : ℝ} {x y : PlanarHarmonic.Critical.Rows}
+  (H : PlanarHarmonic.Critical.Chain δ x y) {g : PlanarHarmonic.Field} (P : ℤ → ℤ → PlanarHarmonic.Point)
+  (hin : ∀ (i j i' j' : ℤ), P i j = P i' j' → i = i' ∧ j = j')
+  (hrad : ∀ (i j : ℤ), PlanarHarmonic.rad (P i j) = i.natAbs + j.natAbs)
+  (ha : PlanarHarmonic.Critical.Alternates (fun i j => g (P i j)) x) (h : |x 0 0| = 1)
+  (hv : ∀ (i j : ℤ), |y i j| ≤ 2 * (|x i j| + |x (i - 1) j|)) {n N s : ℕ} (hn : 0 < n) (hs : 8 * n ≤ s)
+  (hN : 4 ≤ δ * ↑N * Real.exp (-13) ^ 2)
+  (hB : ∀ (i j : ℤ), i ≤ 0 → i.natAbs ≤ n * (N + 8) → j.natAbs ≤ n * (N + 8) → |x i j| ≤ Real.exp ↑n) :
+  n ^ 2 ≤ (PlanarHarmonic.localNeg g s).card
+'PlanarHarmonic.Critical.count_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Critical.rectangular_count {u b p : ℝ} {g : PlanarHarmonic.Field} {s n N : ℕ}
+  (hN : 4 ≤ PlanarHarmonic.Critical.minor * ↑N * Real.exp (-13) ^ 2) (hn : 0 < n) (hs : 64 * (N + 8) ^ 2 * n ≤ s)
+  (hp : 0 < p) (hp' : p ≤ 140) (hu : PlanarHarmonic.Critical.edge b - 1 / (2 * (↑N + 8)) ≤ u) (hb : |b| ≤ 1120)
+  (he : PlanarHarmonic.Critical.Equation u b g) (h : |g 0| = 1)
+  (hB : ∀ z ∈ PlanarHarmonic.square s, |g z| ≤ Real.exp (p / (32 * ↑s) * PlanarHarmonic.radiusSq z)) :
+  n ^ 2 ≤ (PlanarHarmonic.localNeg g s).card
+'PlanarHarmonic.Critical.rectangular_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Critical.critical_density :
+  ∃ ε η D,
+    0 < ε ∧
+      0 < η ∧
+        ∀ (p u b : ℝ) (s : ℕ) (g : PlanarHarmonic.Field),
+          D ≤ s →
+            0 < p →
+              p ≤ 140 →
+                |u| + |b| ≤ 8 * p →
+                  PlanarHarmonic.Critical.Equation u b g →
+                    PlanarHarmonic.Critical.Envelope p s g →
+                      ¬PlanarHarmonic.Critical.Regular ε u b → η * ↑s ^ 2 ≤ ↑(PlanarHarmonic.localNeg g s).card
+'PlanarHarmonic.Critical.critical_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.trough_count (φ θ : ℝ) (L : ℕ) (hl : 100 ≤ ↑L * |Real.sin θ|) :
+  L ≤ 8 * (PlanarHarmonic.Packet.trough φ θ L).card
+'PlanarHarmonic.Packet.trough_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.Wave.nodes {g : PlanarHarmonic.Field} {L : ℕ} (hw : PlanarHarmonic.Packet.Wave g L) :
+  PlanarHarmonic.Packet.Nodes g L
+'PlanarHarmonic.Packet.Wave.nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.Nodes.alternative {g : PlanarHarmonic.Field} {L s A : ℕ} {p : ℝ}
+  (hn : PlanarHarmonic.Packet.Nodes g L) (hp : 0 < p) (hL : 0 < L) (hs : 14 * L ≤ s) (hA : ↑s ≤ ↑A * p * ↑L ^ 2) :
+  1 / 72 * ↑(3 * L) ^ 2 ≤ ↑(PlanarHarmonic.localNeg g (3 * L)).card ∧
+    ∀ (a b : Bool),
+      ∃ z ∈ PlanarHarmonic.square s,
+        PlanarHarmonic.beyond (3 * L) a z.1 ∧
+          PlanarHarmonic.beyond (3 * L) b z.2 ∧
+            PlanarHarmonic.radiusSq z ≤ ↑(100 * A + 100) * ↑(3 * L) ^ 2 ∧
+              Real.exp (-(p / (32 * ↑s) * (↑(100 * A + 100) * ↑(3 * L) ^ 2))) ≤ |g z|
+'PlanarHarmonic.Packet.Nodes.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.planar_of_regular (hw : PlanarHarmonic.Packet.RegularEstimate) :
+  ∃ c,
+    0 < c ∧
+      ∀ (u : PlanarHarmonic.Field),
+        PlanarHarmonic.Harmonic u →
+          (¬PlanarHarmonic.Constant u →
+              (∀ (a b : ℝ),
+                  a ≤ b →
+                    c ≤
+                      Filter.limsup
+                        (fun n =>
+                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
+                        Filter.atTop) ∧
+                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
+            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
+              PlanarHarmonic.Constant u)
+'PlanarHarmonic.Packet.planar_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.lower_frequency {ε u b θ ψ : ℝ} (he : 0 < ε) (h : PlanarHarmonic.Critical.Regular ε u b)
+  (hsize : |u| + |b| ≤ 1120)
+  (hz :
+    PlanarHarmonic.Characters.ZeroAt (Real.cosh u) (Real.cosh b) (Real.sinh u) (Real.sinh b) (Real.cos θ) (Real.sin θ)
+      (Real.cos ψ) (Real.sin ψ)) :
+  (|u| + |b|) * √(Real.cosh ε - 1) ≤ 4 * Real.cosh 1120 * max |Real.sin θ| |Real.sin ψ|
+'PlanarHarmonic.Packet.lower_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.planar_of_frozen (hf : PlanarHarmonic.Packet.FrozenEstimate) :
+  ∃ c,
+    0 < c ∧
+      ∀ (u : PlanarHarmonic.Field),
+        PlanarHarmonic.Harmonic u →
+          (¬PlanarHarmonic.Constant u →
+              (∀ (a b : ℝ),
+                  a ≤ b →
+                    c ≤
+                      Filter.limsup
+                        (fun n =>
+                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
+                        Filter.atTop) ∧
+                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
+            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
+              PlanarHarmonic.Constant u)
+'PlanarHarmonic.Packet.planar_of_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Characters.cosine_coercive {A B S T x u y v X U Y V : ℝ} (p : PlanarHarmonic.Characters.Tilt A B S T)
+  (z : PlanarHarmonic.Characters.ZeroAt A B S T X U Y V) (hx : x ^ 2 + u ^ 2 = 1) (hy : y ^ 2 + v ^ 2 = 1) :
+  (x - X) ^ 2 ≤ (A * x + B * y - 2) ^ 2 + (S * u + T * v) ^ 2 ∧
+    (y - Y) ^ 2 ≤ (A * x + B * y - 2) ^ 2 + (S * u + T * v) ^ 2
+'PlanarHarmonic.Characters.cosine_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.RandomWalk.PotentialAsymptotic.logarithmic (H : PlanarHarmonic.RandomWalk.PotentialAsymptotic) :
+  ∃ B,
+    0 < B ∧
+      ∀ (z : PlanarHarmonic.Point),
+        |PlanarHarmonic.RandomWalk.potential z - 2 / Real.pi * Real.log (1 + PlanarHarmonic.RandomWalk.euclidean z)| ≤ B
+'PlanarHarmonic.RandomWalk.PotentialAsymptotic.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.RandomWalk.Harnack.transfer (H : PlanarHarmonic.RandomWalk.Harnack) :
+  ∃ C N,
+    0 < C ∧
+      ∀ n ≥ N,
+        ∀ (v : PlanarHarmonic.Field) (m : ℝ),
+          (∀ z ∈ PlanarHarmonic.square (n / 9), PlanarHarmonic.RandomWalk.mean v z = v z) →
+            v 0 ≤ 0 →
+              (∀ z ∈ PlanarHarmonic.square (n / 9), -m ≤ v z) → ∀ x ∈ PlanarHarmonic.square (n / 16), |v x| ≤ C * m
+'PlanarHarmonic.RandomWalk.Harnack.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PlanarHarmonic.Packet.BoundedPacket : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ C,
+      14 ≤ C ∧
+        ∀ (R : ℕ) (u b : ℝ) (g : PlanarHarmonic.Field),
+          C ≤ R →
+            ↑C ≤ (|u| + |b|) * ↑R →
+              |u| + |b| ≤ 1120 →
+                PlanarHarmonic.Critical.Regular ε u b →
+                  PlanarHarmonic.Critical.Equation u b g →
+                    |g 0| = 1 →
+                      (∀ z ∈ PlanarHarmonic.square R, |g z| ≤ Real.exp (1 / 16)) →
+                        PlanarHarmonic.Packet.Frozen g u b (R / C)
+PlanarHarmonic.Packet.choose_radius {p : ℝ} {s C : ℕ} (hC : 14 ≤ C) (hp : 0 < p) (ht : p ≤ 140) (hs : 0 < s)
+  (hb : ↑((512 * C) ^ 2) ≤ p * ↑s) :
+  ∃ R, C ≤ R ∧ ↑C ≤ p / 256 * ↑R ∧ R ≤ s ∧ p * ↑R ^ 2 ≤ ↑s ∧ ↑s ≤ ↑(16 * C ^ 2) * p * ↑(R / C) ^ 2
+'PlanarHarmonic.Packet.choose_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.planar_of_bounded_packet (hf : PlanarHarmonic.Packet.BoundedPacket) :
+  ∃ c,
+    0 < c ∧
+      ∀ (u : PlanarHarmonic.Field),
+        PlanarHarmonic.Harmonic u →
+          (¬PlanarHarmonic.Constant u →
+              (∀ (a b : ℝ),
+                  a ≤ b →
+                    c ≤
+                      Filter.limsup
+                        (fun n =>
+                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
+                        Filter.atTop) ∧
+                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
+            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
+              PlanarHarmonic.Constant u)
+'PlanarHarmonic.Packet.planar_of_bounded_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PlanarHarmonic.Packet.err : PlanarHarmonic.Point → ℝ → PlanarHarmonic.Field → PlanarHarmonic.Point → ℝ :=
+fun h X g z => (g (z + h) + g (z - h)) / 2 - X * g z
+def PlanarHarmonic.Packet.Bound : PlanarHarmonic.Field → ℕ → ℝ → Prop :=
+fun g r M => ∀ (z : PlanarHarmonic.Point), PlanarHarmonic.rad z ≤ r → |g z| ≤ M
+def PlanarHarmonic.Packet.Mode : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun u b θ ψ =>
+  PlanarHarmonic.Characters.ZeroAt (Real.cosh u) (Real.cosh b) (Real.sinh u) (Real.sinh b) (Real.cos θ) (Real.sin θ)
+      (Real.cos ψ) (Real.sin ψ) ∧
+    |Real.sin ψ| ≤ |Real.sin θ| ∧ |Real.sin θ| ≤ |Real.sinh b|
+def PlanarHarmonic.Packet.Interior : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun D u b θ ψ =>
+  ∀ (r : ℕ) (M : ℝ) (g : PlanarHarmonic.Field),
+    D ≤ |Real.sin θ| * ↑r →
+      0 ≤ M →
+        PlanarHarmonic.Critical.Equation u b g →
+          PlanarHarmonic.Packet.Bound g (4 * r) M →
+            PlanarHarmonic.Packet.Bound (PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g) (2 * r)
+                (|Real.sin θ| * (D * M / ↑r)) ∧
+              PlanarHarmonic.Packet.Bound (PlanarHarmonic.Packet.err PlanarHarmonic.e₂ (Real.cos ψ) g) (2 * r)
+                (|Real.sin θ| * (D * M / ↑r))
+def PlanarHarmonic.Packet.ScalarEstimate : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ D,
+      16 ≤ D ∧
+        ∀ (u b θ ψ : ℝ),
+          |u| ≤ |b| →
+            |u| + |b| ≤ 1120 →
+              PlanarHarmonic.Critical.Regular ε u b →
+                PlanarHarmonic.Packet.Mode u b θ ψ → PlanarHarmonic.Packet.Interior D u b θ ψ
+PlanarHarmonic.Packet.choose_mode {ε u b : ℝ} (he : 0 < ε) (hr : PlanarHarmonic.Critical.Regular ε u b)
+  (ho : |u| ≤ |b|) : ∃ θ ψ, PlanarHarmonic.Packet.Mode u b θ ψ
+'PlanarHarmonic.Packet.choose_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.drift_bound {g : PlanarHarmonic.Field} {X t M : ℝ} {r : ℕ} (hx : X ^ 2 + t ^ 2 = 1)
+  (hx' : |X| ≤ 1) (ht : 0 < t) (ht' : t ≤ 1) (hm : 0 ≤ M) (hr : 16 ≤ t * ↑r) (hg : PlanarHarmonic.Packet.Bound g r M)
+  (hc : PlanarHarmonic.Packet.Bound (PlanarHarmonic.Packet.err PlanarHarmonic.e₁ X g) r (t ^ 2 * M)) :
+  PlanarHarmonic.Packet.Bound (PlanarHarmonic.Packet.drift g) (r / 2) (16 * t * M)
+'PlanarHarmonic.Packet.drift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.controlled_step {g : PlanarHarmonic.Field} {u b θ ψ H M : ℝ} {z : PlanarHarmonic.Point}
+  (he : PlanarHarmonic.Critical.Equation u b g)
+  (hz :
+    PlanarHarmonic.Characters.ZeroAt (Real.cosh u) (Real.cosh b) (Real.sinh u) (Real.sinh b) (Real.cos θ) (Real.sin θ)
+      (Real.cos ψ) (Real.sin ψ))
+  (ht : 0 < |Real.sin θ|) (hb : |Real.sin θ| ≤ |Real.sinh b|) (hw : |Real.sin ψ| ≤ |Real.sin θ|) (hu : Real.cosh u ≤ H)
+  (hv : Real.cosh b ≤ H) (hm : 0 ≤ M)
+  (h : |PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g z| ≤ |Real.sin θ| * M)
+  (h₁ : |PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g (z + PlanarHarmonic.e₁)| ≤ |Real.sin θ| * M)
+  (h₂ : |PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g (z - PlanarHarmonic.e₁)| ≤ |Real.sin θ| * M)
+  (hy : |PlanarHarmonic.Packet.err PlanarHarmonic.e₂ (Real.cos ψ) g z| ≤ |Real.sin θ| * M)
+  (hx' :
+    |PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) (PlanarHarmonic.Packet.drift g) z| ≤
+      |Real.sin θ| * (|Real.sin θ| * M))
+  (hy' :
+    |PlanarHarmonic.Packet.err PlanarHarmonic.e₂ (Real.cos ψ) (PlanarHarmonic.Packet.drift g) z| ≤
+      |Real.sin θ| * (|Real.sin θ| * M))
+  (k : PlanarHarmonic.Point) :
+  k = PlanarHarmonic.e₁ ∨ k = PlanarHarmonic.e₂ → PlanarHarmonic.Packet.Step g (Real.sin θ) θ ψ ((3 + 2 * H) * M) z k
+'PlanarHarmonic.Packet.controlled_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.propagate {g : PlanarHarmonic.Field} {θ ψ M u b : ℝ} {L : ℕ} (h₀ : |g 0| = 1)
+  (hz :
+    PlanarHarmonic.Characters.ZeroAt (Real.cosh u) (Real.cosh b) (Real.sinh u) (Real.sinh b) (Real.cos θ) (Real.sin θ)
+      (Real.cos ψ) (Real.sin ψ))
+  (hM : 0 ≤ M) (hL : 56 * ↑L * M ≤ 1 / 100)
+  (hs :
+    ∀ (z : PlanarHarmonic.Point),
+      PlanarHarmonic.rad z ≤ 28 * L →
+        ∀ (h : PlanarHarmonic.Point),
+          h = PlanarHarmonic.e₁ ∨ h = PlanarHarmonic.e₂ → PlanarHarmonic.Packet.Step g (Real.sin θ) θ ψ M z h) :
+  PlanarHarmonic.Packet.Frozen g u b L
+'PlanarHarmonic.Packet.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.Interior.frozen {u b θ ψ D M H : ℝ} {g : PlanarHarmonic.Field} {r L : ℕ}
+  (hi : PlanarHarmonic.Packet.Interior D u b θ ψ) (hd : 16 ≤ D) (ht : D ≤ |Real.sin θ| * ↑r) (hm : 0 ≤ M)
+  (hu : Real.cosh u ≤ H) (hb : Real.cosh b ≤ H) (hz : PlanarHarmonic.Packet.Mode u b θ ψ)
+  (he : PlanarHarmonic.Critical.Equation u b g) (hg : |g 0| = 1) (hf : PlanarHarmonic.Packet.Bound g (16 * r) M)
+  (hl : 28 * L ≤ r) (hk : 56 * ↑L * ((3 + 2 * H) * (16 * (D * M / ↑r))) ≤ 1 / 100) :
+  PlanarHarmonic.Packet.Frozen g u b L
+'PlanarHarmonic.Packet.Interior.frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.ScalarEstimate.bounded (ha : PlanarHarmonic.Packet.ScalarEstimate) :
+  PlanarHarmonic.Packet.BoundedPacket
+'PlanarHarmonic.Packet.ScalarEstimate.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.planar_of_scalar (hf : PlanarHarmonic.Packet.ScalarEstimate) :
+  ∃ c,
+    0 < c ∧
+      ∀ (u : PlanarHarmonic.Field),
+        PlanarHarmonic.Harmonic u →
+          (¬PlanarHarmonic.Constant u →
+              (∀ (a b : ℝ),
+                  a ≤ b →
+                    c ≤
+                      Filter.limsup
+                        (fun n =>
+                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
+                        Filter.atTop) ∧
+                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
+            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
+              PlanarHarmonic.Constant u)
+'PlanarHarmonic.Packet.planar_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PlanarHarmonic.Packet.amp : PlanarHarmonic.Field → ℝ → PlanarHarmonic.Point → ℝ :=
+fun g t z => |g z| + |PlanarHarmonic.Packet.drift g z / t|
+def PlanarHarmonic.Packet.stepCost : PlanarHarmonic.Field → ℝ → ℝ → PlanarHarmonic.Point → PlanarHarmonic.Point → ℝ :=
+fun g t α h z =>
+  |g (z + h) - (Real.cos α * g z + Real.sin α * (PlanarHarmonic.Packet.drift g z / t))| +
+    |PlanarHarmonic.Packet.drift g (z + h) / t -
+        (Real.cos α * (PlanarHarmonic.Packet.drift g z / t) - Real.sin α * g z)|
+def PlanarHarmonic.Packet.column : PlanarHarmonic.Field → ℝ → ℝ → ℕ → PlanarHarmonic.Point → ℝ :=
+fun g t ψ r z =>
+  ∑ i ∈ Finset.range r,
+    (PlanarHarmonic.Packet.amp g t (z + i • PlanarHarmonic.e₂) +
+      2 * ↑r * PlanarHarmonic.Packet.stepCost g t ψ PlanarHarmonic.e₂ (z + i • PlanarHarmonic.e₂))
+def PlanarHarmonic.Packet.rectangle : PlanarHarmonic.Field → ℝ → ℝ → ℕ → PlanarHarmonic.Point → ℝ :=
+fun g t ψ r z => ∑ i ∈ Finset.range r, PlanarHarmonic.Packet.column g t ψ r (z + i • PlanarHarmonic.e₁)
+def PlanarHarmonic.Packet.Integrated : ℝ → ℝ → ℝ → ℝ → ℕ → PlanarHarmonic.Point → PlanarHarmonic.Field → ℝ → Prop :=
+fun D t ψ M r z g X =>
+  PlanarHarmonic.Packet.rectangle g t ψ r z ≤ D * |t| * M * ↑r ∧
+    PlanarHarmonic.Packet.rectangle (PlanarHarmonic.Packet.err PlanarHarmonic.e₁ X g) t ψ r z ≤ D * |t| ^ 2 * M ∧
+      PlanarHarmonic.Packet.rectangle (PlanarHarmonic.Packet.err PlanarHarmonic.e₁ X g) t ψ r (z + PlanarHarmonic.e₁) ≤
+        D * |t| ^ 2 * M
+def PlanarHarmonic.Packet.IntegratedEstimate : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ D,
+      16 ≤ D ∧
+        ∀ (u b θ ψ : ℝ),
+          |u| ≤ |b| →
+            |u| + |b| ≤ 1120 →
+              PlanarHarmonic.Critical.Regular ε u b →
+                PlanarHarmonic.Packet.Mode u b θ ψ →
+                  ∀ (r : ℕ) (M : ℝ) (g : PlanarHarmonic.Field),
+                    D ≤ |Real.sin θ| * ↑r →
+                      0 ≤ M →
+                        PlanarHarmonic.Critical.Equation u b g →
+                          PlanarHarmonic.Packet.Bound g (4 * r) M →
+                            ∀ (z : PlanarHarmonic.Point),
+                              PlanarHarmonic.rad z ≤ 2 * r →
+                                PlanarHarmonic.Packet.Integrated D (Real.sin θ) ψ M (r / 4) z
+                                    (PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g) (Real.cos θ) ∧
+                                  PlanarHarmonic.Packet.Integrated D (Real.sin θ) ψ M (r / 4) z
+                                    (PlanarHarmonic.Packet.err PlanarHarmonic.e₂ (Real.cos ψ) g) (Real.cos θ)
+PlanarHarmonic.Packet.pointwise {g : PlanarHarmonic.Field} {θ : ℝ} (ht : 0 < |Real.sin θ|) (ψ : ℝ) (r : ℕ)
+  (z : PlanarHarmonic.Point) :
+  |Real.sin θ| * ↑r * (↑r * |g z|) ≤
+    2 * |Real.sin θ| * PlanarHarmonic.Packet.rectangle g (Real.sin θ) ψ r z +
+      4 * ↑r *
+        (2 *
+            PlanarHarmonic.Packet.rectangle (PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g) (Real.sin θ) ψ
+              r z +
+          PlanarHarmonic.Packet.rectangle (PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g) (Real.sin θ) ψ r
+            (z + PlanarHarmonic.e₁))
+'PlanarHarmonic.Packet.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.IntegratedEstimate.scalar (h : PlanarHarmonic.Packet.IntegratedEstimate) :
+  PlanarHarmonic.Packet.ScalarEstimate
+'PlanarHarmonic.Packet.IntegratedEstimate.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.planar_of_integrated (hf : PlanarHarmonic.Packet.IntegratedEstimate) :
+  ∃ c,
+    0 < c ∧
+      ∀ (u : PlanarHarmonic.Field),
+        PlanarHarmonic.Harmonic u →
+          (¬PlanarHarmonic.Constant u →
+              (∀ (a b : ℝ),
+                  a ≤ b →
+                    c ≤
+                      Filter.limsup
+                        (fun n =>
+                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
+                        Filter.atTop) ∧
+                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
+            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
+              PlanarHarmonic.Constant u)
+'PlanarHarmonic.Packet.planar_of_integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PlanarHarmonic.Coercivity.op : ℝ → ℝ → PlanarHarmonic.Field → PlanarHarmonic.Point → ℝ :=
+fun u b f z =>
+  PlanarHarmonic.Coercivity.symm (Real.cosh u) (Real.cosh b) (f z) (f (z + PlanarHarmonic.e₁))
+      (f (z - PlanarHarmonic.e₁)) (f (z + PlanarHarmonic.e₂)) (f (z - PlanarHarmonic.e₂)) +
+    PlanarHarmonic.Coercivity.skew (Real.sinh u) (Real.sinh b) (f (z + PlanarHarmonic.e₁)) (f (z - PlanarHarmonic.e₁))
+      (f (z + PlanarHarmonic.e₂)) (f (z - PlanarHarmonic.e₂))
+def PlanarHarmonic.Coercivity.localFactor : ℝ → ℝ → ℝ → ℝ :=
+fun u b d =>
+  2 * PlanarHarmonic.Coercivity.cost u b d ^ 2 +
+    2 * (PlanarHarmonic.Coercivity.mass u b * (3280 * d) ^ 2) *
+      (PlanarHarmonic.Coercivity.cost u b d + 2 * (PlanarHarmonic.Coercivity.mass u b - 2))
+def PlanarHarmonic.Coercivity.mass : ℝ → ℝ → ℝ :=
+fun u b =>
+  PlanarHarmonic.Coercivity.wt u + PlanarHarmonic.Coercivity.wt (-u) + PlanarHarmonic.Coercivity.wt b +
+    PlanarHarmonic.Coercivity.wt (-b)
+def PlanarHarmonic.Coercivity.cost : ℝ → ℝ → ℝ → ℝ :=
+fun u b d => (Real.cosh u + Real.cosh b) * (3280 * d ^ 2) + (|Real.sinh u| + |Real.sinh b|) * (3280 * d)
+PlanarHarmonic.Coercivity.identity1 {R : ℕ} {f : PlanarHarmonic.Field} (hf : PlanarHarmonic.Coercivity.Supported R f)
+  {A B S T a b : ℝ} (p : PlanarHarmonic.Characters.Tilt A B S T) (ha : 2 * a ^ 2 = 1 + A * B - S * T)
+  (hb : 2 * b ^ 2 = 1 + A * B + S * T) (hc : 2 * a * b = A + B) :
+  ∑ w ∈ PlanarHarmonic.diamond (R + 2),
+      4 *
+        ((PlanarHarmonic.Coercivity.symm A B (f (w + 0)) (f (w + PlanarHarmonic.e₁)) (f (w + -PlanarHarmonic.e₁))
+                  (f (w + PlanarHarmonic.e₂)) (f (w + -PlanarHarmonic.e₂)) +
+                PlanarHarmonic.Coercivity.skew S T (f (w + PlanarHarmonic.e₁)) (f (w + -PlanarHarmonic.e₁))
+                  (f (w + PlanarHarmonic.e₂)) (f (w + -PlanarHarmonic.e₂))) ^
+              2 -
+            PlanarHarmonic.Coercivity.distMode A B (f (w + 0)) (f (w + PlanarHarmonic.e₁)) (f (w + -PlanarHarmonic.e₁))
+                (f (w + PlanarHarmonic.e₂)) (f (w + -PlanarHarmonic.e₂)) ^
+              2 -
+          PlanarHarmonic.Coercivity.corner a b (f (w + 0)) (f (w + PlanarHarmonic.e₁)) (f (w + PlanarHarmonic.e₂))
+              (f (w + (PlanarHarmonic.e₁ + PlanarHarmonic.e₂))) ^
+            2) =
+    0
+'PlanarHarmonic.Coercivity.identity1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Coercivity.multiplier {R : ℕ} {f : PlanarHarmonic.Field} (hf : PlanarHarmonic.Coercivity.Supported R f)
+  {u b X Y t w : ℝ}
+  (hz : PlanarHarmonic.Characters.ZeroAt (Real.cosh u) (Real.cosh b) (Real.sinh u) (Real.sinh b) X t Y w) :
+  ∑ z ∈ PlanarHarmonic.diamond (R + 2), PlanarHarmonic.Packet.err PlanarHarmonic.e₁ X f z ^ 2 ≤
+      ∑ z ∈ PlanarHarmonic.diamond (R + 2), PlanarHarmonic.Coercivity.op u b f z ^ 2 ∧
+    ∑ z ∈ PlanarHarmonic.diamond (R + 2), PlanarHarmonic.Packet.err PlanarHarmonic.e₂ Y f z ^ 2 ≤
+      ∑ z ∈ PlanarHarmonic.diamond (R + 2), PlanarHarmonic.Coercivity.op u b f z ^ 2
+'PlanarHarmonic.Coercivity.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Coercivity.weighted_energy {R : ℕ} {χ f : PlanarHarmonic.Field} {u b : ℝ}
+  (hc : PlanarHarmonic.Coercivity.Supported R χ) (he : PlanarHarmonic.Critical.Equation u b f) :
+  ∑ z ∈ PlanarHarmonic.diamond (R + 2), χ z * PlanarHarmonic.Coercivity.flux u b f z =
+    ∑ z ∈ PlanarHarmonic.diamond (R + 2),
+      (PlanarHarmonic.Coercivity.op (-u) (-b) χ z + (PlanarHarmonic.Coercivity.mass u b - 2) * χ z) * f z ^ 2
+'PlanarHarmonic.Coercivity.weighted_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Coercivity.Cutoff.interior {χ ξ f : PlanarHarmonic.Field} {u b U V K X Y t w : ℝ} {r R : ℕ}
+  (h : PlanarHarmonic.Coercivity.Cutoff u b U V K r R χ ξ) (he : PlanarHarmonic.Critical.Equation u b f)
+  (hz : PlanarHarmonic.Characters.ZeroAt (Real.cosh u) (Real.cosh b) (Real.sinh u) (Real.sinh b) X t Y w) :
+  ∑ z ∈ PlanarHarmonic.diamond r, PlanarHarmonic.Packet.err PlanarHarmonic.e₁ X f z ^ 2 ≤
+      (2 * U + 2 * V * K) * ∑ z ∈ PlanarHarmonic.diamond (R + 2), f z ^ 2 ∧
+    ∑ z ∈ PlanarHarmonic.diamond r, PlanarHarmonic.Packet.err PlanarHarmonic.e₂ Y f z ^ 2 ≤
+      (2 * U + 2 * V * K) * ∑ z ∈ PlanarHarmonic.diamond (R + 2), f z ^ 2
+'PlanarHarmonic.Coercivity.Cutoff.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Coercivity.cutoff_exists (r n : ℕ) (hn : 0 < n) :
+  ∃ χ,
+    PlanarHarmonic.Coercivity.Smooth (1 / ↑n) 3280 χ ∧
+      (∀ (z : PlanarHarmonic.Point), PlanarHarmonic.rad z ≤ r → χ z = 1) ∧
+        ∀ (z : PlanarHarmonic.Point), r + 2 * n ≤ PlanarHarmonic.rad z → χ z = 0
+'PlanarHarmonic.Coercivity.cutoff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Coercivity.local_estimate {f : PlanarHarmonic.Field} {u b X Y t w : ℝ} (r n : ℕ) (hn : 0 < n)
+  (he : PlanarHarmonic.Critical.Equation u b f)
+  (hz : PlanarHarmonic.Characters.ZeroAt (Real.cosh u) (Real.cosh b) (Real.sinh u) (Real.sinh b) X t Y w) :
+  ∑ z ∈ PlanarHarmonic.diamond r, PlanarHarmonic.Packet.err PlanarHarmonic.e₁ X f z ^ 2 ≤
+      PlanarHarmonic.Coercivity.localFactor u b (1 / ↑n) * ∑ z ∈ PlanarHarmonic.diamond (r + 4 * n + 4), f z ^ 2 ∧
+    ∑ z ∈ PlanarHarmonic.diamond r, PlanarHarmonic.Packet.err PlanarHarmonic.e₂ Y f z ^ 2 ≤
+      PlanarHarmonic.Coercivity.localFactor u b (1 / ↑n) * ∑ z ∈ PlanarHarmonic.diamond (r + 4 * n + 4), f z ^ 2
+'PlanarHarmonic.Coercivity.local_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def PlanarHarmonic.Field : Type :=
+PlanarHarmonic.Point → ℝ
+def PlanarHarmonic.Harmonic : PlanarHarmonic.Field → Prop :=
+fun u =>
+  ∀ (x : PlanarHarmonic.Point),
+    u (x + PlanarHarmonic.e₁) + u (x - PlanarHarmonic.e₁) + u (x + PlanarHarmonic.e₂) + u (x - PlanarHarmonic.e₂) =
+      4 * u x
+def PlanarHarmonic.Constant : PlanarHarmonic.Field → Prop :=
+fun u => ∀ (x : PlanarHarmonic.Point), u x = u 0
+def PlanarHarmonic.square : ℕ → Finset PlanarHarmonic.Point :=
+fun n => Finset.Icc (-↑n) ↑n ×ˢ Finset.Icc (-↑n) ↑n
+def PlanarHarmonic.count : ℕ → (P : PlanarHarmonic.Point → Prop) → [DecidablePred P] → ℕ :=
+fun n P [DecidablePred P] => (Finset.filter P (PlanarHarmonic.square n)).card
+def PlanarHarmonic.Density : ℕ → (P : PlanarHarmonic.Point → Prop) → [DecidablePred P] → ℝ :=
+fun n P [DecidablePred P] => ↑(PlanarHarmonic.count n P) / (2 * ↑n + 1) ^ 2
+def PlanarHarmonic.Many : ℝ → ℕ → (P : PlanarHarmonic.Point → Prop) → [DecidablePred P] → Prop :=
+fun c n P [DecidablePred P] => c * (2 * ↑n + 1) ^ 2 ≤ ↑(PlanarHarmonic.count n P)
+def PlanarHarmonic.Both : PlanarHarmonic.Field → ℝ → ℝ → ℝ → ℕ → Prop :=
+fun u a b c n => (PlanarHarmonic.Many c n fun x => u x < a) ∧ PlanarHarmonic.Many c n fun x => b < u x
+def PlanarHarmonic.Packet.sqMass : PlanarHarmonic.Field → ℕ → ℝ :=
+fun g s => ∑ z ∈ PlanarHarmonic.diamond s, g z ^ 2
+structure PlanarHarmonic.Packet.Collar (K u b θ ψ : ℝ) (r : ℕ) : Prop
+number of parameters: 6
+fields:
+  PlanarHarmonic.Packet.Collar.first : ∀ (g : PlanarHarmonic.Field),
+      PlanarHarmonic.Critical.Equation u b g →
+        ∀ (s : ℕ),
+          PlanarHarmonic.Packet.sqMass (PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g) s ≤
+            (K * |Real.sin θ| / ↑r) ^ 2 * PlanarHarmonic.Packet.sqMass g (s + r / 20)
+  PlanarHarmonic.Packet.Collar.second : ∀ (g : PlanarHarmonic.Field),
+      PlanarHarmonic.Critical.Equation u b g →
+        ∀ (s : ℕ),
+          PlanarHarmonic.Packet.sqMass (PlanarHarmonic.Packet.err PlanarHarmonic.e₂ (Real.cos ψ) g) s ≤
+            (K * |Real.sin θ| / ↑r) ^ 2 * PlanarHarmonic.Packet.sqMass g (s + r / 20)
+  PlanarHarmonic.Packet.Collar.gradient : ∀ (g : PlanarHarmonic.Field),
+      PlanarHarmonic.Critical.Equation u b g →
+        ∀ (s : ℕ),
+          PlanarHarmonic.Packet.sqMass (PlanarHarmonic.Packet.drift g) s ≤
+            (K * |Real.sin θ|) ^ 2 * PlanarHarmonic.Packet.sqMass g (s + r / 20)
+constructor:
+  PlanarHarmonic.Packet.Collar.mk {K u b θ ψ : ℝ} {r : ℕ}
+    (first :
+      ∀ (g : PlanarHarmonic.Field),
+        PlanarHarmonic.Critical.Equation u b g →
+          ∀ (s : ℕ),
+            PlanarHarmonic.Packet.sqMass (PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g) s ≤
+              (K * |Real.sin θ| / ↑r) ^ 2 * PlanarHarmonic.Packet.sqMass g (s + r / 20))
+    (second :
+      ∀ (g : PlanarHarmonic.Field),
+        PlanarHarmonic.Critical.Equation u b g →
+          ∀ (s : ℕ),
+            PlanarHarmonic.Packet.sqMass (PlanarHarmonic.Packet.err PlanarHarmonic.e₂ (Real.cos ψ) g) s ≤
+              (K * |Real.sin θ| / ↑r) ^ 2 * PlanarHarmonic.Packet.sqMass g (s + r / 20))
+    (gradient :
+      ∀ (g : PlanarHarmonic.Field),
+        PlanarHarmonic.Critical.Equation u b g →
+          ∀ (s : ℕ),
+            PlanarHarmonic.Packet.sqMass (PlanarHarmonic.Packet.drift g) s ≤
+              (K * |Real.sin θ|) ^ 2 * PlanarHarmonic.Packet.sqMass g (s + r / 20)) :
+    PlanarHarmonic.Packet.Collar K u b θ ψ r
+structure PlanarHarmonic.Packet.Iterated (K θ ψ : ℝ) (r : ℕ) (g : PlanarHarmonic.Field) (U : ℝ) : Prop
+number of parameters: 6
+fields:
+  PlanarHarmonic.Packet.Iterated.base : PlanarHarmonic.Packet.sqMass g (3 * r) ≤ U ^ 2
+  PlanarHarmonic.Packet.Iterated.grad : PlanarHarmonic.Packet.sqMass (PlanarHarmonic.Packet.drift g) (3 * r) ≤
+      (K * |Real.sin θ| * U) ^ 2
+  PlanarHarmonic.Packet.Iterated.x : PlanarHarmonic.Packet.sqMass
+        (PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g) (3 * r) ≤
+      (K * |Real.sin θ| / ↑r * U) ^ 2
+  PlanarHarmonic.Packet.Iterated.y : PlanarHarmonic.Packet.sqMass
+        (PlanarHarmonic.Packet.err PlanarHarmonic.e₂ (Real.cos ψ) g) (3 * r) ≤
+      (K * |Real.sin θ| / ↑r * U) ^ 2
+  PlanarHarmonic.Packet.Iterated.plus : PlanarHarmonic.Packet.sqMass
+        (fun z => PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g (z + PlanarHarmonic.e₁)) (3 * r) ≤
+      (K * |Real.sin θ| / ↑r * U) ^ 2
+  PlanarHarmonic.Packet.Iterated.minus : PlanarHarmonic.Packet.sqMass
+        (fun z => PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g (z - PlanarHarmonic.e₁)) (3 * r) ≤
+      (K * |Real.sin θ| / ↑r * U) ^ 2
+  PlanarHarmonic.Packet.Iterated.dx : PlanarHarmonic.Packet.sqMass
+        (PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) (PlanarHarmonic.Packet.drift g)) (3 * r) ≤
+      (K * |Real.sin θ| / ↑r * (K * |Real.sin θ| * U)) ^ 2
+  PlanarHarmonic.Packet.Iterated.dy : PlanarHarmonic.Packet.sqMass
+        (PlanarHarmonic.Packet.err PlanarHarmonic.e₂ (Real.cos ψ) (PlanarHarmonic.Packet.drift g)) (3 * r) ≤
+      (K * |Real.sin θ| / ↑r * (K * |Real.sin θ| * U)) ^ 2
+constructor:
+  PlanarHarmonic.Packet.Iterated.mk {K θ ψ : ℝ} {r : ℕ} {g : PlanarHarmonic.Field} {U : ℝ}
+    (base : PlanarHarmonic.Packet.sqMass g (3 * r) ≤ U ^ 2)
+    (grad : PlanarHarmonic.Packet.sqMass (PlanarHarmonic.Packet.drift g) (3 * r) ≤ (K * |Real.sin θ| * U) ^ 2)
+    (x :
+      PlanarHarmonic.Packet.sqMass (PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g) (3 * r) ≤
+        (K * |Real.sin θ| / ↑r * U) ^ 2)
+    (y :
+      PlanarHarmonic.Packet.sqMass (PlanarHarmonic.Packet.err PlanarHarmonic.e₂ (Real.cos ψ) g) (3 * r) ≤
+        (K * |Real.sin θ| / ↑r * U) ^ 2)
+    (plus :
+      PlanarHarmonic.Packet.sqMass
+          (fun z => PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g (z + PlanarHarmonic.e₁)) (3 * r) ≤
+        (K * |Real.sin θ| / ↑r * U) ^ 2)
+    (minus :
+      PlanarHarmonic.Packet.sqMass
+          (fun z => PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) g (z - PlanarHarmonic.e₁)) (3 * r) ≤
+        (K * |Real.sin θ| / ↑r * U) ^ 2)
+    (dx :
+      PlanarHarmonic.Packet.sqMass
+          (PlanarHarmonic.Packet.err PlanarHarmonic.e₁ (Real.cos θ) (PlanarHarmonic.Packet.drift g)) (3 * r) ≤
+        (K * |Real.sin θ| / ↑r * (K * |Real.sin θ| * U)) ^ 2)
+    (dy :
+      PlanarHarmonic.Packet.sqMass
+          (PlanarHarmonic.Packet.err PlanarHarmonic.e₂ (Real.cos ψ) (PlanarHarmonic.Packet.drift g)) (3 * r) ≤
+        (K * |Real.sin θ| / ↑r * (K * |Real.sin θ| * U)) ^ 2) :
+    PlanarHarmonic.Packet.Iterated K θ ψ r g U
+PlanarHarmonic.Packet.collar_exists {ε : ℝ} (he : 0 < ε) :
+  ∃ K,
+    1 ≤ K ∧
+      ∀ (u b θ ψ : ℝ),
+        |u| ≤ |b| →
+          |u| + |b| ≤ 1120 →
+            PlanarHarmonic.Critical.Regular ε u b →
+              PlanarHarmonic.Packet.Mode u b θ ψ →
+                ∀ (r : ℕ), 1000 ≤ |Real.sin θ| * ↑r → PlanarHarmonic.Packet.Collar K u b θ ψ r
+'PlanarHarmonic.Packet.collar_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.err_eq {u b : ℝ} {g : PlanarHarmonic.Field} (he : PlanarHarmonic.Critical.Equation u b g)
+  (h : PlanarHarmonic.Point) (X : ℝ) : PlanarHarmonic.Critical.Equation u b (PlanarHarmonic.Packet.err h X g)
+'PlanarHarmonic.Packet.err_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.iterate {K u b θ ψ U : ℝ} {r : ℕ} {g : PlanarHarmonic.Field}
+  (hc : PlanarHarmonic.Packet.Collar K u b θ ψ r) (hr : 1000 ≤ r) (he : PlanarHarmonic.Critical.Equation u b g)
+  (hm : PlanarHarmonic.Packet.sqMass g (3 * r + r / 2) ≤ U ^ 2) : PlanarHarmonic.Packet.Iterated K θ ψ r g U
+'PlanarHarmonic.Packet.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.rect_l1 {R q : ℕ} {z : PlanarHarmonic.Point} (hz : PlanarHarmonic.rad z + 2 * q ≤ R)
+  {f : PlanarHarmonic.Field} {U : ℝ} (hu : 0 ≤ U) (hf : PlanarHarmonic.Packet.sqMass f R ≤ U ^ 2) :
+  ∑ w ∈ PlanarHarmonic.Packet.rectSites q z, |f w| ≤ ↑q * U
+'PlanarHarmonic.Packet.rect_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.cost_le_price {u b θ ψ H : ℝ} {g : PlanarHarmonic.Field} (ht : 0 < |Real.sin θ|)
+  (hu : Real.cosh u ≤ H) (hb : Real.cosh b ≤ H) (hm : PlanarHarmonic.Packet.Mode u b θ ψ)
+  (he : PlanarHarmonic.Critical.Equation u b g) (w : PlanarHarmonic.Point) :
+  PlanarHarmonic.Packet.stepCost g (Real.sin θ) ψ PlanarHarmonic.e₂ w ≤
+    2 * (3 + 2 * H) * PlanarHarmonic.Packet.price g θ ψ w
+'PlanarHarmonic.Packet.cost_le_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.rect_total {K : ℝ} (hk : 1 ≤ K) :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ {u b θ ψ : ℝ} {r : ℕ} {g : PlanarHarmonic.Field} {U : ℝ} {z : PlanarHarmonic.Point},
+        0 < |Real.sin θ| →
+          1000 ≤ r →
+            0 ≤ U →
+              |u| + |b| ≤ 1120 →
+                PlanarHarmonic.Packet.Mode u b θ ψ →
+                  PlanarHarmonic.Critical.Equation u b g →
+                    PlanarHarmonic.Packet.Iterated K θ ψ r g U →
+                      PlanarHarmonic.rad z ≤ 2 * r + 1 →
+                        PlanarHarmonic.Packet.rectangle g (Real.sin θ) ψ (r / 4) z ≤ C * ↑(r / 4) * U
+'PlanarHarmonic.Packet.rect_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.first_mass {r : ℕ} {M θ K : ℝ} {g : PlanarHarmonic.Field}
+  (hg : PlanarHarmonic.Packet.Bound g (4 * r) M) (hr : 1000 ≤ r) {f : PlanarHarmonic.Field}
+  (h :
+    ∀ (s : ℕ),
+      PlanarHarmonic.Packet.sqMass f s ≤ (K * |Real.sin θ| / ↑r) ^ 2 * PlanarHarmonic.Packet.sqMass g (s + r / 20)) :
+  PlanarHarmonic.Packet.sqMass f (3 * r + r / 2 + r / 20) ≤ (9 * K * |Real.sin θ| * M) ^ 2
+'PlanarHarmonic.Packet.first_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.rise {r : ℕ} {M θ C K : ℝ} (hk : 1 ≤ K) (hc : 1 ≤ C) (hm : 0 ≤ M) (hr : 1000 ≤ r) {D : ℝ}
+  (hd : 9 * C * K ^ 2 ≤ D) :
+  C * ↑(r / 4) * (9 * K * |Real.sin θ| * M) ≤ D * |Real.sin θ| * M * ↑(r / 4) ∧
+    C * ↑(r / 4) * (K * |Real.sin θ| / ↑r * (9 * K * |Real.sin θ| * M)) ≤ D * |Real.sin θ| ^ 2 * M
+'PlanarHarmonic.Packet.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.integrated : PlanarHarmonic.Packet.IntegratedEstimate
+'PlanarHarmonic.Packet.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.Packet.planar :
+  ∃ c,
+    0 < c ∧
+      ∀ (u : PlanarHarmonic.Field),
+        PlanarHarmonic.Harmonic u →
+          (¬PlanarHarmonic.Constant u →
+              (∀ (a b : ℝ),
+                  a ≤ b →
+                    c ≤
+                      Filter.limsup
+                        (fun n =>
+                          min (PlanarHarmonic.Density n fun z => u z < a) (PlanarHarmonic.Density n fun z => b < u z))
+                        Filter.atTop) ∧
+                ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)) ∧
+            ((∀ᶠ (n : ℕ) in Filter.atTop, PlanarHarmonic.Many (1 - c / 2) n fun x => 0 ≤ u x) →
+              PlanarHarmonic.Constant u)
+'PlanarHarmonic.Packet.planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.square_floor (x : PlanarHarmonic.Point) {R : ℝ} (hR : 0 ≤ R) :
+  x ∈ PlanarHarmonic.square ⌊R⌋₊ ↔ |↑x.1| ≤ R ∧ |↑x.2| ≤ R
+'PlanarHarmonic.square_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.common_density :
+  ∃ c,
+    0 < c ∧
+      ∀ (u : PlanarHarmonic.Field),
+        PlanarHarmonic.Harmonic u →
+          ¬PlanarHarmonic.Constant u →
+            (∀ (a b : ℝ),
+                a ≤ b →
+                  c ≤
+                    Filter.limsup
+                      (fun R =>
+                        min (PlanarHarmonic.Density ⌊R⌋₊ fun z => u z < a)
+                          (PlanarHarmonic.Density ⌊R⌋₊ fun z => b < u z))
+                      Filter.atTop) ∧
+              ∃ R, StrictMono R ∧ ∀ (j : ℕ), PlanarHarmonic.Both u (-↑j) (↑j) c (R j)
+'PlanarHarmonic.common_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarHarmonic.one_sided_liouville :
+  ∃ ε,
+    0 < ε ∧
+      ε < 1 ∧
+        ∀ (u : PlanarHarmonic.Field),
+          PlanarHarmonic.Harmonic u →
+            (∀ᶠ (R : ℝ) in Filter.atTop, PlanarHarmonic.Many (1 - ε) ⌊R⌋₊ fun x => 0 ≤ u x) → PlanarHarmonic.Constant u
+'PlanarHarmonic.one_sided_liouville' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked axiom dependencies of all 1004 logical declarations. Union = [Quot.sound, Classical.choice, propext]

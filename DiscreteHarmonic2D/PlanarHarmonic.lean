@@ -3,3 +3,13 @@ import PlanarHarmonic.Polynomial
 import PlanarHarmonic.Characters
 import PlanarHarmonic.Tilt
 import PlanarHarmonic.Normalized
+import PlanarHarmonic.Frozen
+import PlanarHarmonic.RandomWalk
+import PlanarHarmonic.SymbolControl
+import PlanarHarmonic.BoundedPacket
+import PlanarHarmonic.Scalar
+import PlanarHarmonic.Rectangle
+import PlanarHarmonic.Commutator
+import PlanarHarmonic.Smooth
+import PlanarHarmonic.LocalCosine
+import PlanarHarmonic.RealRadius
